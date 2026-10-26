@@ -85,7 +85,7 @@ sema1_ram = PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BDF1, bi
 
 
 start_locations: Dict[str, PCLocData] = {
-    Locations.Misc.espeon_umbreon: PCLocData(ram_info=PCRamData(MAP_ID_ADDR), type=PCLocType.START, map_id=[OUTSKIRT_STAND_ID])
+    Locations.Misc.espeon_umbreon: PCLocData(ram_info=PCRamData(ram_addr=MAP_ID_ADDR), type=PCLocType.START, map_id=[OUTSKIRT_STAND_ID])
 }
 
 outside_city_locations: Dict[str, PCLocData] = {

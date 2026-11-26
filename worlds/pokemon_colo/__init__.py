@@ -261,7 +261,7 @@ class ColosseumWorld(World):
             AP_WORLD_VERSION_NAME: CLIENT_VERSION
         }
 
-        # Output which item has been plaved at each location
+        # Output which item has been placed at each location
         locations = self.get_locations()
         for location in locations:
             roomid = colo_regions_all[location.parent_region.name]

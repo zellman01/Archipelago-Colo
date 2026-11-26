@@ -672,6 +672,12 @@ starter_pokemon_captured_list = [
     Locations.ShadowPokemon.croconaw_capture
 ]
 
+starter_pokemon_purified_list = [
+    Locations.ShadowPokemon.bayleaf_purify,
+    Locations.ShadowPokemon.quilava_purify,
+    Locations.ShadowPokemon.croconaw_purify
+]
+
 starter_trainer_locations_1_list = [
     Locations.Trainers.verde_1,
     Locations.Trainers.rosso_1,
@@ -725,11 +731,15 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
     trainer = starter_trainer_locations_list[options.phenac_starter_choice]
     starter = starter_pokemon_captured_list[options.phenac_starter_choice]
     trainer_1 = starter_trainer_locations_1_list[options.phenac_starter_choice]
+    purified = starter_pokemon_purified_list[options.phenac_starter_choice]
 
     # Dynamic allocations of locally created Dicts for all game locations
     local_phenac[trainer] = starter_trainer_locations[trainer]
     local_phenac[starter] = starter_pokemon_captured[starter]
-    local_relic.update(starter_pokemon_purified)
+    if options.shadow_pokemon_as_items == True and False: # Will always return false as option needs to currently be ignored, will be used once shadow pokemon can be items in Multiworld
+        local_relic.update(starter_pokemon_purified)
+    else:
+        local_relic[purified] = starter_pokemon_purified[purified]
     local_tower[trainer_1] = starter_trainer_locations_1[trainer_1]
 
     if (options.postgame_shadow_pokemon and options.goal != Goal.option_mirorb) or options.goal == Goal.option_purify_all_pokemon:

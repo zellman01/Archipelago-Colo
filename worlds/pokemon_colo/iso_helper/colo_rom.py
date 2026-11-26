@@ -139,7 +139,7 @@ class PCUSAPPatch(APPatch, metaclass=AutoPatchRegister):
         md5_conv = int(base_md5.hexdigest(), 16)
         if md5_conv != COLO_USA_MD5:
             raise InvalidCleanIsoError(f"Invalid vanilla {RANDOMIZER_NAME} ISO.\nYour ISO may be corrupted or your " +
-                "MD5 hashes do not match.\nCorrect ISO hash: {COLO_USA_MD5:x}\nYour ISO's hash: {md5_conv}")
+                f"MD5 hashes do not match.\nCorrect ISO hash: {COLO_USA_MD5:x}\nYour ISO's hash: {md5_conv}")
 
         # Verify provided ISO is valid ISO with valid Game ID
         if magic == "CISO":

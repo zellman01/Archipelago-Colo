@@ -1,7 +1,7 @@
 import enum
 from .Strings import Locations, Items
 
-class Pokemon(enum.Enum):
+class PokemonList(enum.Enum):
     MAKUHITA = (Items.Progression.makuhita, True, 0x1, Locations.ShadowPokemon.makuhita_capture)
     BAYLEAF = (Items.Progression.bayleaf, True, 0x2, Locations.ShadowPokemon.bayleaf_capture)
     QUILAVA = (Items.Progression.quilava, True, 0x3, Locations.ShadowPokemon.quilava_capture)

@@ -8,6 +8,7 @@ from CommonClient import logger
 
 from gclib.gcm import GCM
 
+from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonString import PokemonString
 from .iso_helper.IsoPokemonDefinitions.PokemonItem import PokemonItem
 
 from .iso_helper.fsys_helper.FsysFileDetail import FileType
@@ -60,6 +61,12 @@ class ColosseumRandomizer:
         dol_data.write(sbf.string_to_bytes(three_char_seed, len(three_char_seed)))
         dol_data.seek(0x39A754)
         dol_data.write(sbf.string_to_bytes(three_char_seed, len(three_char_seed)))
+
+        # Test changing strings in start.dol (message originally is [7]{00}POKéMON
+        ps1 = PokemonString(dol_data, 310, 0x2CC810, True)
+        ps1.modify_string("NO")
+        dol_data.seek(ps1.dol_message_location())
+        dol_data.write(ps1.encode_to_iso())
 
         key_item_ids = list(range(349, 397))
         scanned_samples = list(range(12, 29, 2))

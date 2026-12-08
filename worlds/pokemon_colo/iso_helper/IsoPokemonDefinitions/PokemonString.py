@@ -71,6 +71,7 @@ class PokemonString:
 
     def encode_to_iso(self) -> None | bytes:
         final_string = self.string.encode("utf-16be")
+        final_string += b'\x00\x00'
         if len(final_string) > self.message_length:
             self.error += "The string is too long\n"
             raise Exception("The string trying to be written is too long")

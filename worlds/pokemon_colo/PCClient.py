@@ -175,6 +175,9 @@ class PCContext(BaseContext):
         # Check if we are in either splash screen, title screen or main menu, and return the opposite of the result (True if we are not, False if we are)
         return not (byte1 == 0x80 and byte2 == 0x7F and ((byte3 == 0x25 and (byte4 == 0x5c or byte4 == 0xA8)) or (byte3 == 0x1F and byte4 == 0xB8) or (byte3 == 0x36 and byte4 == 0xE0)))
 
+    def in_combat(self):
+        return read_byte(IN_BATTLE) != 0x11
+
     def get_map_id(self) -> int:
         """
         Reads the bytes of the current map address in memory then returns what map we are on as an int.
@@ -347,14 +350,14 @@ class PCContext(BaseContext):
             case PCLocType.TRAINER | PCLocType.REMATCH:
                 if self.trainer_win:
                     bit = bits(ram_data)
-                    if (bit[ram_info.bit_pos]):
+                    if bit[ram_info.bit_pos]:
                         self.trainer_win = False
                         return True
                 if not self.trainer_win and read_byte(IN_BATTLE) and read_byte(BATTLE_WIN_CHECK) == 0x02:
                         self.trainer_win = True # Enable a flag to keep checking after the fight is over to get the trainer check
             case PCLocType.LAB_FIGHT:
                 bit = bits(ram_data)
-                if (bit[ram_info.bit_pos]):
+                if bit[ram_info.bit_pos]:
                     if read_byte(BATTLE_WIN_CHECK) == 0x02: # Win
                         return True
                     elif read_byte(BATTLE_WIN_CHECK) == 0x03: # Lose
@@ -364,11 +367,11 @@ class PCContext(BaseContext):
             case PCLocType.SHADOW:
                 if read_byte(IN_BATTLE):
                     bit = bits(ram_data)
-                    if (bit[ram_info.bit_pos]):
+                    if bit[ram_info.bit_pos]:
                         return True
             case PCLocType.CHEST | PCLocType.EVENT:
                 bit = bits(ram_data)
-                if (bit[ram_info.bit_pos]):
+                if bit[ram_info.bit_pos]:
                     return True
         return False
 
@@ -420,6 +423,9 @@ class PCContext(BaseContext):
         self.ot_name = read_string(ptr_addr(PRIMARY_POINTER, PARTY_1_ID_OFFSET) + OT_NAME_OFFSET, 20)
 
     async def write_into_bag(self, bag_offset, max_items, pc_item: ItemDesc) -> bool:
+        # Add the item into the battle bag if in a fight
+        if self.in_combat():
+            bag_offset += 0x6563C
         success = await self.write_item_into_list(pc_item, bag_offset, max_items)
 
         if not success:

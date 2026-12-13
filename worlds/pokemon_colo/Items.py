@@ -2,7 +2,7 @@ from typing import TypedDict, List, NamedTuple
 from BaseClasses import ItemClassification, Item
 from .Helpers import PCItemType
 from .Strings import Items, Events
-from .Options import ColosseumOptions, ColosseumSanity
+from .Options import ColosseumOptions, ColosseumSanity, Goal
 
 base_id = 159700
 
@@ -237,11 +237,59 @@ post_game_shadows: List[ItemDesc] = [ # Same as above
      'data': PCItemData(item_id=176, item_type=PCItemType.POKEMON, amount=1, shadow_id=48, level=20, move_id=[], move_pp=[])}
 ]
 
+# Outskirt Stand to Pyrite Town
+prog_items_region_0: List[ItemDesc] = [
+    #{'name': Items.Progression.region_unlock,
+    # 'count': 4,
+    # 'classification': ItemClassification.progression,
+    # 'data': None},
+    {'name': Items.Progression.pyrite_unlock,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': None},
+    {'name': Items.Progression.colosseum_unlock,
+     'count': 4,
+     'classification': ItemClassification.progression,
+     'data': None},
+    {'name': Items.Progression.gear,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=532, item_type=PCItemType.KEYITEM, amount=1)},
+    {'name': Items.Progression.jail_key,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=500, item_type=PCItemType.KEYITEM, amount=1)},
+]
+
+# Agate Village to Mt. Battle
+prog_items_region_1: List[ItemDesc] = [
+    {'name': Items.Progression.agate_unlock,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': None},
+    {'name': Items.Progression.mt_battle_unlock,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': None},
+    {'name': Items.Progression.f_disk,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=503, item_type=PCItemType.KEYITEM, amount=1)},
+    {'name': Items.Progression.small_tablet,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=502, item_type=PCItemType.KEYITEM, amount=1)},
+]
+
 prog_items: List[ItemDesc] = [
     #{'name': Items.Progression.rui,
     # 'count': 1,
     # 'classification': ItemClassification.progression,
     # 'data': None},
+    {'name': Items.Progression.lab_unlock,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': None},
     {'name': Items.Progression.red_id,
      'count': 1,
      'classification': ItemClassification.progression,
@@ -258,22 +306,10 @@ prog_items: List[ItemDesc] = [
      'count': 1,
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=536, item_type=PCItemType.KEYITEM, amount=1)},
-    {'name': Items.Progression.small_tablet,
-     'count': 1,
-     'classification': ItemClassification.progression,
-     'data': PCItemData(item_id=502, item_type=PCItemType.KEYITEM, amount=1)},
-    {'name': Items.Progression.f_disk,
-     'count': 1,
-     'classification': ItemClassification.progression,
-     'data': PCItemData(item_id=503, item_type=PCItemType.KEYITEM, amount=1)},
     {'name': Items.Progression.time_flute, # Only 1 is progression, do not know how to get the other two as useful
      'count': 3,
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=537, item_type=PCItemType.ITEM, amount=1)},
-    {'name': Items.Progression.jail_key,
-     'count': 1,
-     'classification': ItemClassification.progression,
-     'data': PCItemData(item_id=500, item_type=PCItemType.KEYITEM, amount=1)},
     {'name': Items.Progression.elevator_key,
      'count': 1,
      'classification': ItemClassification.progression,
@@ -1123,12 +1159,16 @@ event_items: List[ItemDesc] = [
      'classification': ItemClassification.progression}
 ]
 
-all_items = prog_items + shadow_pokemon + useful_items + filler + colosseum_round_items + post_game_shadows + event_items
+all_items = prog_items_region_0 + prog_items_region_1 + prog_items + shadow_pokemon + useful_items + filler + colosseum_round_items + post_game_shadows + event_items
 
 def set_items_used(options: ColosseumOptions) -> List[ItemDesc]:
     # Set items to be used in the multiworld here to used_items
     used_items = []
-    used_items.extend(prog_items)
+    used_items.extend(prog_items_region_0)
+    if options.goal >= Goal.option_dakim:
+        used_items.extend(prog_items_region_1)
+    if options.goal >= Goal.option_venus: # This is here for eslint purposes, just so tests can pass while we slowly work through getting here
+        used_items.extend(prog_items)
     # used_items.extend(shadow_pokemon) - Considered event items for purposes of generation
 
     if options.postgame_shadow_pokemon:

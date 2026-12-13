@@ -359,19 +359,17 @@ pyrite_cave_extra: Dict[str, PCLocData] = {
 
 pyrite_cave_locations = pyrite_cave_entrance_locations | pyrite_cave_1f_locations | pyrite_cave_b1f_locations | pyrite_cave_sewers_locations | pyrite_cave_after_sewers_locations | pyrite_cave_north_sewers_locations | pyrite_cave_miror_hideout
 
-agate_locations: Dict[str, PCLocData] = {
+agate_locations: Dict[str, PCLocData] = { # Agate Village
     Locations.Misc.small_tablet: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BED3, bit_pos=2), type=PCLocType.ITEM, map_id=[AGATE_EUGEN_HOME_ID]),
     Locations.Misc.dukings_mail_read: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=3), type=PCLocType.EVENT, map_id=[AGATE_EUGEN_HOME_ID]),
-    Locations.Misc.master_ball: None,
     Locations.Trainers.skof: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C17E, bit_pos=3), type=PCLocType.TRAINER, map_id=[AGATE_ID]),
-    Locations.Trainers.dury: None,
     Locations.Chests.agate_chest_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5D, bit_pos=7), type=PCLocType.CHEST, map_id=[AGATE_ID]),
     Locations.Chests.agate_chest_2:  PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5C, bit_pos=0), type=PCLocType.CHEST, map_id=[AGATE_ID]),
     Locations.Chests.agate_chest_3: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE62, bit_pos=5), type=PCLocType.CHEST, map_id=[AGATE_SIDE_CAVE_ID]),
     Locations.Chests.agate_chest_4: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE62, bit_pos=6), type=PCLocType.CHEST, map_id=[AGATE_SIDE_CAVE_ID])
 }
 
-agate_locations_2: Dict[str, PCLocData] = {
+agate_locations_2: Dict[str, PCLocData] = { # Relic stone tied to story
     Locations.Misc.ein_file_c: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5C, bit_pos=7), type=PCLocType.ITEM, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.Trainers.doven: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0F6, bit_pos=0), type=PCLocType.TRAINER, map_id=[AGATE_MAIN_CAVE_ID]),
     Locations.Trainers.silton: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECC, bit_pos=1), type=PCLocType.TRAINER, map_id=[AGATE_MAIN_CAVE_ID]),
@@ -380,29 +378,43 @@ agate_locations_2: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.hitmontop_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07B, bit_pos=7), type=PCLocType.SHADOW, map_id=[AGATE_PURIFICATION_STONE_ID])
 }
 
-agate_locations = agate_locations | agate_locations_2
+agate_locations_3: Dict[str, PCLocData] = { # Special Agate fight
+    Locations.Trainers.dury: None,
+}
 
-relic_stone_locations: Dict[str, PCLocData] = {
-    Locations.ShadowPokemon.makuhita_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE9, bit_pos=4), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.slugma_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=7), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.noctowl_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=0), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.flaffy_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=1), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.skiploom_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=2), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.quagsire_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=3), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.misdreavus_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=4), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.furret_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=6), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.yanma_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=5), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.remoraid_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEF, bit_pos=0), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.mantine_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=1), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.qwilfish_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=2), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.meditite_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=3), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.dunsparce_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=4), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.swablu_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=5), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.sudowoodo_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=6), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.hitmontop_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=7), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
-    Locations.ShadowPokemon.entei_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=0), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
+agate_locations_end: Dict[str, PCLocData] = { # Agate locations for the end of the game
+    Locations.Misc.master_ball: None,
+}
+agate_location = agate_locations | agate_locations_2
+all_agate_locations = agate_location | agate_locations_3 | agate_locations_end
+
+purify_location_region_1: Dict[str, PCLocData] = {
+    Locations.ShadowPokemon.makuhita_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE9, bit_pos=4), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.slugma_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=7), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.noctowl_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=0), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.flaffy_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=1), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.skiploom_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=2), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.quagsire_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=3), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.misdreavus_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=4), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.furret_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=6), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.yanma_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEE8, bit_pos=5), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.remoraid_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEF, bit_pos=0), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.mantine_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=1), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.qwilfish_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=2), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.meditite_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=3), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.dunsparce_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=4), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.swablu_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=5), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.sudowoodo_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=6), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.hitmontop_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=7), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+    Locations.ShadowPokemon.entei_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=0), type=PCLocType.EVENT,map_id=[AGATE_PURIFICATION_STONE_ID]),
+}
+
+purify_location_region_2: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.ledian_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=1), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.suicune_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=2), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
+}
+
+purify_location_region_3: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.gligar_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=3), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.stantler_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=4), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.piloswine_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEE, bit_pos=5), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
@@ -414,6 +426,9 @@ relic_stone_locations: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.granbull_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEED, bit_pos=2), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.vibrava_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEED, bit_pos=3), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.raikou_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEED, bit_pos=5), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
+}
+
+purify_location_region_4: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.sunflora_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEED, bit_pos=6), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.delibird_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEED, bit_pos=7), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.heracross_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEC, bit_pos=0), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
@@ -425,6 +440,8 @@ relic_stone_locations: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.metagross_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEC, bit_pos=6), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID]),
     Locations.ShadowPokemon.tyranitar_purify: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BEEC, bit_pos=7), type=PCLocType.EVENT, map_id=[AGATE_PURIFICATION_STONE_ID])
 }
+
+relic_stone_locations: Dict[str, PCLocData] = purify_location_region_1 | purify_location_region_2 | purify_location_region_3 | purify_location_region_4
 
 mt_battle_locations: Dict[str, PCLocData] = {
     Locations.Misc.f_disk: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE61, bit_pos=2), type=PCLocType.ITEM, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
@@ -439,11 +456,16 @@ mt_battle_locations: Dict[str, PCLocData] = {
     Locations.Trainers.berin: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0E9, bit_pos=4), type=PCLocType.TRAINER, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Trainers.dakim: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C102, bit_pos=5), type=PCLocType.TRAINER, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Misc.dakim_defeated: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C102, bit_pos=5), type=PCLocType.EVENT, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
-    Locations.Trainers.aidel: PCLocData(ram_info=[aidel_ram, aidel1_ram], type=PCLocType.TRAINER, map_id=[MT_BATTLE_OUTSIDE_ID]),
     Locations.ShadowPokemon.entei_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07A, bit_pos=0), type=PCLocType.SHADOW, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Chests.mt_battle_chest_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0E4, bit_pos=4), type=PCLocType.CHEST, map_id=[MT_BATTLE_LOBBY_ID]),
     Locations.Misc.time_flute: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BED2, bit_pos=2), type=PCLocType.ITEM, map_id=[MT_BATTLE_LOBBY_ID])
 }
+
+mt_battle_1_locations: Dict[str, PCLocData] = {
+    Locations.Trainers.aidel: PCLocData(ram_info=[aidel_ram, aidel1_ram], type=PCLocType.TRAINER, map_id=[MT_BATTLE_OUTSIDE_ID])
+}
+
+all_mt_battle_locations = mt_battle_locations | mt_battle_1_locations
 
 under_1_locations: Dict[str, PCLocData] = {
     Locations.Misc.powerup_part: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C119, bit_pos=6), type=PCLocType.ITEM, map_id=[THE_UNDER_ID]),
@@ -606,10 +628,10 @@ postgame_purify: Dict[str, PCLocData] = {
 starter_pokemon = starter_trainer_locations | starter_pokemon_captured | starter_pokemon_purified | starter_trainer_locations_1
 all_phenac = phenac_locations | pregym_locations | phenac_colosseum_locations
 all_pyrite = pyrite_locations | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations
-all_agate = agate_locations | relic_stone_locations
+all_agate = all_agate_locations | relic_stone_locations
 all_postgame = postgame_purify
 
-all_locations = start_locations | starter_pokemon | outside_city_locations | all_phenac | all_pyrite | all_agate | all_postgame | construction_locations | mt_battle_locations | pyrite_cave_extra | pyrite_2_locations | pyrite_jail_cell_locations | under_locations | lab_locations | realgam_tower_locations
+all_locations = start_locations | starter_pokemon | outside_city_locations | all_phenac | all_pyrite | all_agate | all_postgame | construction_locations | all_mt_battle_locations | pyrite_cave_extra | pyrite_2_locations | pyrite_jail_cell_locations | under_locations | lab_locations | realgam_tower_locations
 
 regions_to_locations: Dict[str, Dict[str, PCLocData]] = {
     Regions.menu: [],
@@ -642,10 +664,10 @@ regions_to_locations: Dict[str, Dict[str, PCLocData]] = {
     Regions.pyrite_colosseum_r2: [],
     Regions.pyrite_colosseum_r3: [],
     Regions.pyrite_colosseum_r4: [],
-    Regions.pyrite_2: pyrite_2_locations,
+    Regions.pyrite_2: [],
     Regions.pyrite_jail_cell: pyrite_jail_cell_locations,
     Regions.construction: [],
-    Regions.agate: agate_locations,
+    Regions.agate: [],
     Regions.purify: [],
     Regions.mt_battle: [],
     Regions.lab: [],
@@ -698,8 +720,9 @@ def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]
     local_regions[Regions.pyrite_building] = pyrite_building_locations
     local_regions[Regions.pyrite_cave] = pyrite_cave_locations
     if options.goal >= Goal.option_dakim:
+        local_regions[Regions.agate] = agate_location
         local_regions[Regions.mt_battle] = mt_battle_locations
-        local_regions[Regions.purify] = relic_stone_locations
+        local_regions[Regions.purify] = purify_location_region_1
     if options.goal >= Goal.option_venus:
         local_regions[Regions.the_under] = under_1_locations
         local_regions[Regions.the_under_2] = under_2_locations
@@ -707,6 +730,7 @@ def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]
         local_regions[Regions.the_under_f] = under_forward_locations
         local_regions[Regions.the_under_u] = under_up_locations
     if options.goal >= Goal.option_ein:
+        local_regions[Regions.pyrite_2] = pyrite_2_locations
         local_regions[Regions.lab] = lab_outside_gate_locations
         local_regions[Regions.lab_shutter] = lab_shutter_locations
         local_regions[Regions.lab_main] = lab_main_locations
@@ -725,9 +749,11 @@ def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]
 def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]:
     local_regions = goal_locations(options)
     local_phenac = local_regions[Regions.phenac].copy()
+    local_agate = local_regions[Regions.agate].copy()
     local_relic = local_regions[Regions.purify].copy()
     local_tower = local_regions[Regions.pre_final].copy()
     local_cave = local_regions[Regions.pyrite_cave].copy()
+    local_mt_battle = local_regions[Regions.mt_battle].copy()
 
     trainer = starter_trainer_locations_list[options.phenac_starter_choice]
     starter = starter_pokemon_captured_list[options.phenac_starter_choice]
@@ -741,7 +767,6 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
         local_relic.update(starter_pokemon_purified)
     else:
         local_relic[purified] = starter_pokemon_purified[purified]
-    local_tower[trainer_1] = starter_trainer_locations_1[trainer_1]
 
     if (options.postgame_shadow_pokemon and options.goal != Goal.option_mirorb) or options.goal == Goal.option_purify_all_pokemon:
         local_relic.update(postgame_purify)
@@ -757,10 +782,19 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
 
     local_regions[Regions.phenac] = local_phenac
     local_regions[Regions.pyrite_cave] = local_cave
-    local_regions[Regions.purify] = local_relic
+    if options.goal >= Goal.option_venus:
+        local_relic.update(purify_location_region_2)
+        local_agate.update(agate_locations_3)
+        local_mt_battle.update(mt_battle_1_locations)
+    if options.goal >= Goal.option_ein:
+        local_relic.update(purify_location_region_3)
     if options.goal >= Goal.option_evice: # Extra assurance that a location will not be added that cannot be reached to error out
+        local_relic.update(purify_location_region_4)
+        local_tower[trainer_1] = starter_trainer_locations_1[trainer_1]
         local_regions[Regions.pre_final] = local_tower
+        local_regions[Regions.agate] = local_agate
 
+    local_regions[Regions.purify] = local_relic
     # Needs to be ignored if the goal is Miror B, as rematches are only possible after Miror B
     if options.rematches and options.goal != Goal.option_mirorb:
         local_regions[Regions.rematches_dakim] = rematches_dakim_locations

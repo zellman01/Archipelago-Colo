@@ -181,6 +181,7 @@ class ColosseumWorld(World):
            self.shadow_pokemon_event_item()
 
     def shadow_pokemon_event_item(self) -> None:
+        total_created = 0
         for poke in PokemonList:
             if self.options.goal < Goal.option_snagem_hideout: # Check to see if only one of Quilava, Bayleaf or Croconaw is obtainable before goal, and if the extra shadow pokemon can be caught
                 if self.options.phenac_starter_choice == PhenacStarterChoice.option_bayleaf and (poke.pokemon_name == Items.Progression.quilava or poke.pokemon_name == Items.Progression.croconaw):
@@ -189,12 +190,17 @@ class ColosseumWorld(World):
                     continue
                 elif self.options.phenac_starter_choice == PhenacStarterChoice.option_croconaw and (poke.pokemon_name == Items.Progression.bayleaf or poke.pokemon_name == Items.Progression.quilava):
                     continue
-                if poke.is_postgame == True:
+                if poke.is_postgame:
                     continue
+            if self.options.goal == Goal.option_mirorb and total_created == 17:
+                continue
+            if self.options.goal == Goal.option_dakim and total_created == 19:
+                continue
             tmp_loc = self.multiworld.get_location(poke.static_location_name, self.player)
             tmp_item = ColosseumItem(poke.pokemon_name, ItemClassification.progression, self.item_name_to_id[poke.pokemon_name], self.player)
             tmp_loc.place_locked_item(tmp_item)
             self.items_created += 1
+            total_created += 1
 
     def event_items(self) -> None:
         # Set event items
@@ -214,11 +220,12 @@ class ColosseumWorld(World):
         dukings_mail_event = ColosseumItem(Items.Progression.dukings_mail_read, ItemClassification.progression, self.item_name_to_id[Items.Progression.dukings_mail_read], self.player)
         dukings_mail_read.place_locked_item(dukings_mail_event)
         self.items_created += 1        
-        
-        dukings_second_mail_received = self.multiworld.get_location(Locations.Misc.dukings_second_mail_received, self.player)
-        dukings_second_mail_event = ColosseumItem(Items.Progression.dukings_second_mail_received, ItemClassification.progression, self.item_name_to_id[Items.Progression.dukings_second_mail_received], self.player)
-        dukings_second_mail_received.place_locked_item(dukings_second_mail_event)
-        self.items_created += 1
+
+        if self.options.goal >= Goal.option_ein:
+            dukings_second_mail_received = self.multiworld.get_location(Locations.Misc.dukings_second_mail_received, self.player)
+            dukings_second_mail_event = ColosseumItem(Items.Progression.dukings_second_mail_received, ItemClassification.progression, self.item_name_to_id[Items.Progression.dukings_second_mail_received], self.player)
+            dukings_second_mail_received.place_locked_item(dukings_second_mail_event)
+            self.items_created += 1
 
     def create_items(self) -> None:
         list = self.used_items.copy()

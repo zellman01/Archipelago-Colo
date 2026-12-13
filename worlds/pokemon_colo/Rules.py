@@ -24,7 +24,6 @@ class ColosseumRules:
             Locations.Trainers.hader: self.dukings_mail_read, #after reading duking's mail in agate village
             Locations.Trainers.justy: self.do_justy,
             Locations.Misc.tm27: self.do_justy,
-            Locations.Trainers.hader: self.access_under,
             Locations.Trainers.dury: self.access_under,
             Locations.Trainers.aidel: self.access_under,
             Locations.Misc.windmill_gear: self.access_pyrite,
@@ -347,7 +346,7 @@ class ColosseumRules:
         return self.colosseum_round_unlocks(state, amount = 3, phenac = True)
 
     def access_pyrite(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.region_unlock, self.player)
+        return state.has(Items.Progression.pyrite_unlock, self.player)
 
     def access_second_pyrite(self, state: CollectionState) -> bool:
         return self.access_pyrite(state) and self.dukings_second_mail_received(state)
@@ -365,16 +364,16 @@ class ColosseumRules:
         return state.has(Items.Progression.f_disk, self.player)
 
     def access_agate(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.region_unlock, self.player, 2)
+        return state.has(Items.Progression.agate_unlock, self.player)
 
     def access_relic_stone(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.small_tablet, self.player)
 
     def access_mt_battle(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.region_unlock, self.player, 2)
+        return state.has(Items.Progression.mt_battle_unlock, self.player)
 
     def access_lab(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.region_unlock, self.player, 3)
+        return state.has(Items.Progression.lab_unlock, self.player)
 
     def access_lab_station(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.subway_key, self.player)
@@ -407,7 +406,7 @@ class ColosseumRules:
         return state.has(Items.Progression.mirorb_defeated, self.player)
 
     def access_realgam(self, state: CollectionState) -> bool:
-        init_state = state.has(Items.Progression.region_unlock, self.player, 4)
+        init_state = state.has(Items.Progression.final_unlock, self.player)
         if self.options.realgam_tower_unlock == RealgamTowerUnlock.option_vanilla: # If Realgam Tower should be unlocked the vanilla way (obtaining the Data Rom after defeating Ein)
             return init_state and state.has(Items.Progression.data_rom, self.player)
 

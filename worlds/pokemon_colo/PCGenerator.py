@@ -8,6 +8,7 @@ from CommonClient import logger
 
 from gclib.gcm import GCM
 
+from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonScript import PokemonScript
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonString import PokemonString
 from .iso_helper.IsoPokemonDefinitions.PokemonItem import PokemonItem
 
@@ -88,7 +89,7 @@ class ColosseumRandomizer:
         pocket_menu_fsys = FsysFile("pocket_menu.fsys", pocket_menu)
         pocket_menu_rel = pocket_menu_fsys.get_entry_by_filename("pocket_menu", FileType.REL)
 
-        if (isinstance(pocket_menu_rel, REL)):
+        if isinstance(pocket_menu_rel, REL):
             pocket_menu_rel.decode()
             outskirts_mart_before_pokeballs = Pokemart(0, pocket_menu_rel)
             outskirts_mart_before_pokeballs.write_item_at_index(0x0003, 0) 
@@ -103,7 +104,7 @@ class ColosseumRandomizer:
         common_fsys = FsysFile("common.fsys", common)
         common_rel = common_fsys.get_entry_by_filename("common_rel", FileType.REL)
 
-        if (isinstance(common_rel, REL)):
+        if isinstance(common_rel, REL):
             common_rel.decode()
             diff = self.output_data["Difficulty"]
             random = self.output_data["Randomizer"]
@@ -118,10 +119,37 @@ class ColosseumRandomizer:
         self.gcm.changed_files["files/common.fsys"] = common_fsys.save()
 
         # Handle rest of game randomization/AP related modifications to files
+        # D4 - Realgam Tower/Construction Site
+        D4_out = self.gcm.read_file_data("files/D4_out.fsys")
+        D4_out_fsys = FsysFile("D4_out.fsys", D4_out)
+        D4_out_scd = D4_out_fsys.get_entry_by_filename("D4_out", FileType.SCD)
+        D4_out_msg = D4_out_fsys.get_entry_by_filename("D4_out", FileType.MSG)
+        gear_item = self.retrieve_item_name(Locations.Misc.windmill_gear)
+        gear_id = self.get_item_id(Locations.Misc.windmill_gear)
+
+        if isinstance(D4_out_scd, SCD):
+            D4_out_scd.decode()
+            script = PokemonScript(D4_out_scd)
+            script.modify_script_item(0x322, gear_id)
+            D4_out_scd.encode()
 
 
+        self.gcm.changed_files["files/D4_out.fsys"] = D4_out_fsys.save()
         # Saves randomized iso file, with files updated
         self.save_randomized_iso()
+
+    def retrieve_item_name(self, name: str) -> str:
+        return self.output_data["Locations"][name]["name"]
+
+    def get_item_id(self, name: str) -> int:
+        item_id = AP_ITEM_ID
+        if self.output_data["Slot"] == self.output_data["Locations"][name]["player"]:
+            for itm in GameItems:
+                if name == itm.item_name:
+                    item_id = itm.item_id
+                    break
+        return item_id
+
 
     def inject_custom_code(self, dol_data):
         # We inject our code into this line. It is called a few times after changing rooms or events

@@ -10,6 +10,7 @@ class PokemonString:
         :param message_id: Internal ID of the message in the table
         :param table_start: The start of the entire string table in the file (including the US part)
         """
+        self.message_length = 0
         if type(entry) == REL or is_dol:
             self.header_start = table_start
             self.id_table_start = table_start + 0x10
@@ -27,6 +28,8 @@ class PokemonString:
             self.data = entry.data
         self.error = ""
         self.string = self.read_string(message_id)
+        self.character_name = False
+        self.dialog_end = False
 
     def dol_message_location(self) -> int:
         if self.dol_file:
@@ -65,13 +68,28 @@ class PokemonString:
         ret_str: str = "Pokemon String Debug\n------------\n"
         ret_str += f"Message Length: {self.message_length}\n"
         ret_str += f"Dol File: {self.dol_file}\n"
-        ret_str += f"String: {self.string.encode("utf-16be")}\n"
+        ret_str += f"String: {self.get_final_string()}\n"
         ret_str += f"Error: {self.error}\n"
         return ret_str
 
-    def encode_to_iso(self) -> None | bytes:
-        final_string = self.string.encode("utf-16be")
+    def enable_character_name(self) -> None:
+        self.character_name = True
+
+    def enable_dialog_end(self):
+        self.dialog_end = True
+
+    def get_final_string(self) -> bytes:
+        final_string = b''
+        if self.character_name:
+            final_string += b'\xff\xff\x00+\x00 \x00'
+        final_string += self.string.encode("utf-16be")
+        if self.dialog_end:
+            final_string += b'\x00\xff\xff\x00\x02'
         final_string += b'\x00\x00'
+        return final_string
+
+    def encode_to_iso(self) -> None | bytes:
+        final_string = self.get_final_string()
         if len(final_string) > self.message_length:
             self.error += "The string is too long\n"
             raise Exception("The string trying to be written is too long")

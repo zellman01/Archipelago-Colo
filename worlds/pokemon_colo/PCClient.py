@@ -13,6 +13,7 @@ from .Locations import *
 from .client.constants import *
 from .Helpers import StringByteFunction as sbf, PCLocType
 from .iso_helper.colo_rom import PCUSAPPatch
+from .TreasureIDMap import Chests
 
 warned_locs = []
 warned_items = []
@@ -385,7 +386,8 @@ class PCContext(BaseContext):
             last_recv_idx += 1
             self.idx_check = last_recv_idx
             pc_item_name = self.item_names.lookup_in_game(item.item)
-            pc_item: ItemDesc = None
+            pc_item_loc = self.location_names.lookup_in_game(item.location)
+            pc_item: ItemDesc
 
             for tmp_item in all_items:
                 if pc_item_name == tmp_item["name"]:
@@ -397,6 +399,12 @@ class PCContext(BaseContext):
                     logger.error(f"Item {pc_item['name']} does not have any data associated with it! Please inform the Pokemon Colosseum AP devs.")
                     warned_items.append(pc_item)
                 continue
+
+            # Check if the item is in a chest location. If it is, skip adding it to the bag (except for shadow pokemon)
+            if pc_item not in shadow_pokemon:
+                for cht in Chests:
+                    if pc_item_loc == cht.location:
+                        continue
 
             if pc_item["data"].item_type == PCItemType.ITEM:
                 success = await self.write_into_bag(ITEMS_BAG_START_OFFSET, 0x50, pc_item)

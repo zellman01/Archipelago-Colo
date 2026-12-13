@@ -16,11 +16,13 @@ from .iso_helper.fsys_helper.FsysFileDetail import FileType
 from .iso_helper.IsoPokemonDefinitions.Pokemarts import Pokemart
 from .iso_helper.IsoPokemonDefinitions.TrainerPokemon import TrainerPokemon
 from .iso_helper.IsoPokemonDefinitions.Treasure import Treasure
-from .iso_helper.fsys_helper.FsysFileEntry import REL
+from .iso_helper.fsys_helper.FsysFileEntry import REL, SCD, StringTable
 from .iso_helper.fsys_helper.FsysFile import FsysFile
 from .Helpers import StringByteFunction as sbf
-from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME
+from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, AP_ITEM_ID
 from .GameItemList import GameItems
+from .TreasureIDMap import Chests
+from .Strings import Locations
 
 class ColosseumRandomizer:
     def __init__(self, iso_path: str, randomized_output_file_path: str, ap_output_data: bytes, debug_flag=False):
@@ -110,11 +112,29 @@ class ColosseumRandomizer:
             diff = self.output_data["Difficulty"]
             random = self.output_data["Randomizer"]
             # Changes Willie's pokemon species to random pokemon
+            # Change strings in common_rel
+            ps2 = PokemonString(common_rel, 5071, 0x59890)
+            ps2.modify_string("AP ITEM")
+            ps2.encode_to_iso()
+            # Changes Willie's pokemon species to random pokemon (PoC)
             willie_data = TrainerPokemon(238, common_rel)
             willie_data.generation(2, diff, random)
             # Change the first chest to a master ball
             phenac_chest_1 = Treasure(1, common_rel)
             phenac_chest_1.modify_item(1)
+            # Get ID of all chests
+            chestrange = range (0,74)
+            for r in chestrange:
+                tmpcht = Treasure(r, common_rel)
+                tmpcht.modify_item(1)
+                tmpcht.modify_quantity(r+1)
+            for chest in Chests:
+                tmpcht = Treasure(chest.id, common_rel)
+                itm_name: str = self.retrieve_item_name(chest.location)
+                if itm_name is None: # The above chest is not in output_data
+                    continue
+                tmpcht.modify_item(self.get_item_id(chest.location))
+                tmpcht.modify_quantity(1)
             common_rel.encode()
 
         self.gcm.changed_files["files/common.fsys"] = common_fsys.save()
@@ -134,6 +154,19 @@ class ColosseumRandomizer:
             script.modify_script_item(0x322, gear_id)
             D4_out_scd.encode()
 
+        if isinstance(D4_out_msg, StringTable):
+            D4_out_msg.decode()
+            msg1 = PokemonString(D4_out_msg, 16734, 0)
+            msg1.modify_string("Found the gear? Maybe!")
+            msg1.enable_dialog_end()
+            msg1.encode_to_iso()
+
+            msg2 = PokemonString(D4_out_msg, 23678, 0)
+            msg2.modify_string(f"got {gear_item}")
+            msg2.enable_character_name()
+            msg2.enable_dialog_end()
+            msg2.encode_to_iso()
+            D4_out_msg.encode()
 
         self.gcm.changed_files["files/D4_out.fsys"] = D4_out_fsys.save()
         # Saves randomized iso file, with files updated

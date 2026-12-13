@@ -20,6 +20,7 @@ from .iso_helper.fsys_helper.FsysFileEntry import REL
 from .iso_helper.fsys_helper.FsysFile import FsysFile
 from .Helpers import StringByteFunction as sbf
 from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME
+from .GameItemList import GameItems
 
 class ColosseumRandomizer:
     def __init__(self, iso_path: str, randomized_output_file_path: str, ap_output_data: bytes, debug_flag=False):

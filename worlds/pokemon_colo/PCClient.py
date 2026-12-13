@@ -419,7 +419,10 @@ class PCContext(BaseContext):
                 success = await self.write_into_bag(TMS_BAG_START_OFFSET, 0x100, pc_item)
 
             elif pc_item["data"].item_type == PCItemType.KEYITEM:
-                success = await self.write_item_into_list(pc_item, KEY_ITEMS_BAG_START_OFFSET, 0xAC)
+                bag_start = KEY_ITEMS_BAG_START_OFFSET
+                if self.in_combat():
+                    bag_start += 0x6563C
+                success = await self.write_item_into_list(pc_item, bag_start, 0xAC)
                 
                 if not success:                    
                     logger.error(f"Item {pc_item['name']} could not be added to Key Items because its full! Please inform the Pokemon Colosseum AP devs.")

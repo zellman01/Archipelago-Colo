@@ -1,14 +1,14 @@
 from dataclasses import dataclass
 
-from Options import DefaultOnToggle, Toggle, Choice, NamedRange, PerGameCommonOptions
+from Options import DefaultOnToggle, Toggle, Choice, NamedRange, PerGameCommonOptions, Visibility
 from worlds.ladx.Options import DefaultOffToggle
 
 class Goal(Choice):
     """
-    Sets the endgoal of the game (Only up to Venus is supported at this time)
+    Sets the endgoal of the game (Only up to Dakim is supported at this time)
     Miror B - Defeat Miror B in the Pyrite Cave arena
     Dakim - Defeat Dakim in Mt. Battle on the first visit
-    Venus - Defeat Venus in the Under Station
+    Venus - Defeat Venus in the Under Station (Unsupported)
     Ein - Defeat Ein in Cipher Lab (Unsupported)
     Evice - Default vanilla goal, defeat Evice in Tower Colosseum (Unsupported)
     Snagem Hideout - Defeat Gonzap in the Snagem Hideout (Unsupported)
@@ -24,7 +24,7 @@ class Goal(Choice):
     option_snagem_hideout = 5
     option_purify_all_pokemon = 6
     option_mt_battle = 7
-    default = 4 # Vanilla victory condition
+    default = 1 # Currently the farthest available option
 
 class RealgamTowerUnlock(Choice):
     """When to turn the Construction Site into Realgam Tower (NOT IMPLEMENTED)"""
@@ -32,6 +32,7 @@ class RealgamTowerUnlock(Choice):
     option_vanilla = 0
     option_purify_amount = 1
     default = 0 # Follow vanilla condition
+    visibility = Visibility.none
 
 class PurifyUnlockAmount(NamedRange):
     """Sets the amount of Pokémon needed to purify to unlock Realgam Tower, if Purify Amount is selected. Ignored otherwise (NOT IMPLEMENTED)"""
@@ -43,6 +44,7 @@ class PurifyUnlockAmount(NamedRange):
         "extreme": 38,
     }
     default = 26
+    visibility = Visibility.none
 
 class RuiUnlock(Choice):
     """
@@ -56,10 +58,12 @@ class RuiUnlock(Choice):
     option_sphere_1 = 1
     #option_multiworld = 2
     default = 1
+    visibility = Visibility.none
 
 class ShadowPokemonAsItems(DefaultOnToggle):
     """Get Shadow Pokemon as items in the multiworld instead of from captures, freeing their checks to be something else (If off, currently still puts pokemon in the multiworld) (NOT IMPLEMENTED)"""
     display_name = "Put Shadow Pokemon in Multiworld"
+    visibility = Visibility.none
 
 class PhenacStarterChoice(Choice):
     """Sets which one of the trainers will be considered in logic at Phenac at the start of the game. Will not add the others unless doing a goal that is not Evice
@@ -72,6 +76,7 @@ class PhenacStarterChoice(Choice):
 class PostgameShadowPokemon(Toggle):
     """Chooses if the post-game Shadow Pokemon are in the multiworld. Is ignored if the goal is set to Purify All Pokemon (NOT IMPLEMENTED)"""
     display_name = "Add Post-Game Shadow Pokemon"
+    visibility = Visibility.none
 
 class Difficulty(Choice):
     """Sets the primary difficulty (modifies enemy levels and stats) (NOT IMPLEMENTED)"""
@@ -83,10 +88,12 @@ class Difficulty(Choice):
     alias_beginner = 0 # Same as easy
     alias_standard = 1 # Same as normal
     default = 1
+    visibility = Visibility.none
 
 class AddMtBattle(Toggle):
     """Adds Mt. Battle to list of locations. This will add 100 locations, and is done from the option in the main menu. (NOT IMPLEMENTED)"""
     display_name = "Add Mt. Battle"
+    visibility = Visibility.none
 
 class MirakleB(Toggle):
     """Adds Mirakle B to the list of locations to be checked. Ignored if goal is Miror B."""
@@ -105,10 +112,12 @@ class ColosseumSanity(Choice):
     option_off = 0
     option_not_restricted = 1
     option_restricted = 2
+    visibility = Visibility.none
 
 class Randomizer(DefaultOnToggle):
     """Chooses if to randomize Pokemon in the game"""
     display_name = "Randomize Pokemon"
+    visibility = Visibility.none
 
 class ExpModifier(NamedRange):
     """Chooses what to make the EXP multiplier. Higher value is more, lower is less. Default is 1 (NOT FULLY IMPLEMENTED)"""
@@ -120,6 +129,7 @@ class ExpModifier(NamedRange):
         "hard": 0.5,
         "easy": 2,
     }
+    visibility = Visibility.none
 
 #class PurifyAmountLocations
 # Makes every 5 or 10 purify a location

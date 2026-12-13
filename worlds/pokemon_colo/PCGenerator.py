@@ -72,15 +72,18 @@ class ColosseumRandomizer:
         dol_data.seek(ps1.dol_message_location())
         dol_data.write(ps1.encode_to_iso())
 
-        key_item_ids = list(range(349, 397))
-        scanned_samples = list(range(12, 29, 2))
-        for id in scanned_samples:
-            del key_item_ids[id] # Remove scanned DNA samples from all key item list
-        for id in key_item_ids: # Updates all key items remaining to not be added to the bag upon obtaining them
-            item = PokemonItem(dol_data, id)
-            item.change_pocket(0)
+        # Not currently needed, kept just in case it is actually needed for some reason
+        #key_item_ids = list(range(349, 397))
+        #scanned_samples = list(range(12, 29, 2))
+        #key_item_ids.append(84)
+        #for id in scanned_samples:
+        #    del key_item_ids[id] # Remove scanned DNA samples from all key item list
+        #for id in key_item_ids: # Updates all key items remaining to not be added to the bag upon obtaining them
+        #    item = PokemonItem(dol_data, id)
+        #    item.change_pocket(0)
 
         # Inject custom code
+        logger.info("Injecting code into the game")
         self.inject_custom_code(dol_data)
 
         self.gcm.changed_files["sys/boot.bin"] = bin_data
@@ -94,6 +97,7 @@ class ColosseumRandomizer:
 
         if isinstance(pocket_menu_rel, REL):
             pocket_menu_rel.decode()
+            logger.info("Modifying shop values (PoC only currently)")
             outskirts_mart_before_pokeballs = Pokemart(0, pocket_menu_rel)
             outskirts_mart_before_pokeballs.write_item_at_index(0x0003, 0) 
             outskirts_mart_before_pokeballs.write_item_at_index(0x0004, 1)
@@ -111,18 +115,16 @@ class ColosseumRandomizer:
             common_rel.decode()
             diff = self.output_data["Difficulty"]
             random = self.output_data["Randomizer"]
-            # Changes Willie's pokemon species to random pokemon
             # Change strings in common_rel
             ps2 = PokemonString(common_rel, 5071, 0x59890)
             ps2.modify_string("AP ITEM")
             ps2.encode_to_iso()
             # Changes Willie's pokemon species to random pokemon (PoC)
+            logger.info("Modifying trainer pokemon")
             willie_data = TrainerPokemon(238, common_rel)
             willie_data.generation(2, diff, random)
-            # Change the first chest to a master ball
-            phenac_chest_1 = Treasure(1, common_rel)
-            phenac_chest_1.modify_item(1)
             # Get ID of all chests
+            logger.info("Modifying treasures")
             chestrange = range (0,74)
             for r in chestrange:
                 tmpcht = Treasure(r, common_rel)
@@ -148,6 +150,7 @@ class ColosseumRandomizer:
         gear_item = self.retrieve_item_name(Locations.Misc.windmill_gear)
         gear_id = self.get_item_id(Locations.Misc.windmill_gear)
 
+        logger.info("Modifying the gear item")
         if isinstance(D4_out_scd, SCD):
             D4_out_scd.decode()
             script = PokemonScript(D4_out_scd)
@@ -169,6 +172,19 @@ class ColosseumRandomizer:
             D4_out_msg.encode()
 
         self.gcm.changed_files["files/D4_out.fsys"] = D4_out_fsys.save()
+
+        # Outpost Stand (PoC for modifying what battle gets called)
+        #S1_out = self.gcm.read_file_data("files/S1_out.fsys")
+        #S1_out_fsys = FsysFile("S1_out.fsys", S1_out)
+        #S1_out_scd = S1_out_fsys.get_entry_by_filename("S1_out", FileType.SCD)
+
+        #if isinstance(S1_out_scd, SCD):
+        #    S1_out_scd.decode()
+        #    s1_code = PokemonScript(S1_out_scd)
+        #    s1_code.replace_instruction(0x2686, 0x08, 0x2000001B7)
+        #    S1_out_scd.encode()
+
+        #self.gcm.changed_files["files/S1_out.fsys"] = S1_out_fsys.save()
         # Saves randomized iso file, with files updated
         self.save_randomized_iso()
 

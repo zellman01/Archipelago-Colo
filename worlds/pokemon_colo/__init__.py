@@ -277,8 +277,8 @@ class ColosseumWorld(World):
         pc_container = ColoPlayerContainer(output_data, patch_path, self.multiworld.player_name[self.player], self.player)
         # Write expected zip container to Generated Seed folder
         pc_container.write()
-        from Utils import visualize_regions
-        visualize_regions(self.multiworld.get_region("Menu", self.player), "my_world.puml")
+        #from Utils import visualize_regions
+        #visualize_regions(self.multiworld.get_region("Menu", self.player), "my_world.puml")
 
     # Data for PC tracker
     def fill_slot_data(self) -> Dict[str, Any]:

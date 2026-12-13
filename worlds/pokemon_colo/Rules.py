@@ -163,7 +163,9 @@ class ColosseumRules:
         }
 
     def can_capture(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.rui, self.player)
+        # Always return true until Rui can be enforced as required (if possible)
+        return True
+        #return state.has(Items.Progression.rui, self.player)
 
     def purify_makuhita(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.makuhita, self.player)

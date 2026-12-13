@@ -161,11 +161,11 @@ class ColosseumWorld(World):
     def optioned_items(self) -> None:
         # Set item rules according to world options
         # Rui's options
-        if self.options.rui_unlock == RuiUnlock.option_auto:
-            self.multiworld.push_precollected(self.create_item(Items.Progression.rui)) # Force Rui to be given to the player at the start
-            self.items_created += 1
-        elif self.options.rui_unlock == RuiUnlock.option_sphere_1:
-            self.multiworld.local_early_items[self.player][Items.Progression.rui] = 1 # Force Rui to be in sphere one, to prevent needing to restart to get early shadow pokemon capture checks
+        #if self.options.rui_unlock == RuiUnlock.option_auto:
+        #    self.multiworld.push_precollected(self.create_item(Items.Progression.rui)) # Force Rui to be given to the player at the start
+        #    self.items_created += 1
+        #elif self.options.rui_unlock == RuiUnlock.option_sphere_1:
+        #    self.multiworld.local_early_items[self.player][Items.Progression.rui] = 1 # Force Rui to be in sphere one, to prevent needing to restart to get early shadow pokemon capture checks
         # Goal options
         goal_item = ColosseumItem(Events.goal, ItemClassification.progression, self.item_name_to_id[Events.goal], self.player)
         win_loc: Location = None

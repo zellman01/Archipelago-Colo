@@ -20,6 +20,7 @@ class PCItemType(Enum):
     POKEBALL = 3
     BERRY = 4 
     TM = 5
+    APPROG = 6
 
 class Nature:
     stats = ["Atk", "Def", "Sp. Atk", "Sp. Def", "Spd"]

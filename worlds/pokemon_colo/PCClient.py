@@ -403,8 +403,11 @@ class PCContext(BaseContext):
             # Check if the item is in a chest location. If it is, skip adding it to the bag (except for shadow pokemon)
             if pc_item not in shadow_pokemon:
                 for cht in Chests:
-                    if pc_item_loc == cht.location:
+                    if pc_item_loc == cht.location and pc_item["data"].item_type != PCItemType.APPROG:
                         continue
+
+            if pc_item["data"].item_type == PCItemType.APPROG:
+                success = await self.progression_items(pc_item)
 
             if pc_item["data"].item_type == PCItemType.ITEM:
                 success = await self.write_into_bag(ITEMS_BAG_START_OFFSET, 0x50, pc_item)
@@ -428,6 +431,20 @@ class PCContext(BaseContext):
                     logger.error(f"Item {pc_item['name']} could not be added to Key Items because its full! Please inform the Pokemon Colosseum AP devs.")
                 
         await write_bytes_and_validate(ptr_addr(PRIMARY_POINTER, AP_ITEM_INDEX_OFFSET), int.to_bytes(last_recv_idx, 2))
+
+    async def progression_items(self, prog_item: ItemDesc) -> bool:
+        was_successful = False
+        match prog_item["data"].item_id:
+            case 100001: # Pyrite Unlock
+                await self.enable_story_bit(6, ptr_addr(PRIMARY_POINTER, 0x1C0FE))
+                was_successful = True
+        return was_successful
+
+    async def enable_story_bit(self, bit_num: int, addr: int) -> None:
+        if bit_num < 0 or bit_num > 7:
+            raise Exception("Bit number to turn on cannot be higher than 7")
+        await write_bytes_and_validate(addr, int.to_bytes(read_byte(addr) | (1 << bit_num)))
+
 
     async def special_startup(self):
         self.ot_id = read_short(ptr_addr(PRIMARY_POINTER, PARTY_1_ID_OFFSET) + TRAINER_ID_OFFSET)

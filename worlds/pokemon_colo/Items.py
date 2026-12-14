@@ -246,7 +246,7 @@ prog_items_region_0: List[ItemDesc] = [
     {'name': Items.Progression.pyrite_unlock,
      'count': 1,
      'classification': ItemClassification.progression,
-     'data': None},
+     'data': PCItemData(item_id=100001, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.colosseum_unlock,
      'count': 4,
      'classification': ItemClassification.progression,

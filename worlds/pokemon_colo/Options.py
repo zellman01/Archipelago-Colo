@@ -112,6 +112,7 @@ class ColosseumSanity(Choice):
     option_off = 0
     option_not_restricted = 1
     option_restricted = 2
+    default = 1
     visibility = Visibility.none
 
 class Randomizer(DefaultOnToggle):

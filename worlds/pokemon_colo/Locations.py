@@ -180,7 +180,6 @@ phenac_colosseum_r4_locations: Dict[str, PCLocData] = {
 phenac_colosseum_locations = phenac_colosseum_r1_locations | phenac_colosseum_r2_locations | phenac_colosseum_r3_locations | phenac_colosseum_r4_locations
 
 pyrite_locations: Dict[str, PCLocData] = {
-    Locations.Trainers.hader: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C114, bit_pos=0), type=PCLocType.TRAINER, map_id=[PYRITE_ID]),
     Locations.Trainers.emok: PCLocData(ram_info=[emok_ram, emok1_ram], type=PCLocType.TRAINER, map_id=[PYRITE_ID]),
     Locations.Trainers.calda: PCLocData(ram_info=[calda_ram, calda1_ram], type=PCLocType.TRAINER, map_id=[PYRITE_ID]),
     #TODO Lon, Vant, nover, diogo, leba, divel are all reset after you leave the screen. Connection loss or async run are a problem
@@ -199,6 +198,10 @@ pyrite_locations: Dict[str, PCLocData] = {
     Locations.ShadowPokemon.quagsire_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C074, bit_pos=3), type=PCLocType.SHADOW, map_id=[PYRITE_ID]),
     Locations.ShadowPokemon.furret_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C074, bit_pos=6), type=PCLocType.SHADOW, map_id=[PYRITE_ID]),
     Locations.Misc.jail_key: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5F, bit_pos=5), type=PCLocType.ITEM, map_id=[PYRITE_POLICE_DEPARTMENT_ID]),
+}
+
+pyrite_locations_1: Dict[str, PCLocData] = {
+    Locations.Trainers.hader: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C114, bit_pos=0), type=PCLocType.TRAINER, map_id=[PYRITE_ID]),
 }
 
 rematches_dakim_locations: Dict[str, PCLocData] = {
@@ -627,7 +630,7 @@ postgame_purify: Dict[str, PCLocData] = {
 # Create helper variables to not have all_locations be so long
 starter_pokemon = starter_trainer_locations | starter_pokemon_captured | starter_pokemon_purified | starter_trainer_locations_1
 all_phenac = phenac_locations | pregym_locations | phenac_colosseum_locations
-all_pyrite = pyrite_locations | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations
+all_pyrite = pyrite_locations | pyrite_locations_1 | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations
 all_agate = all_agate_locations | relic_stone_locations
 all_postgame = postgame_purify
 
@@ -749,6 +752,7 @@ def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]
 def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]:
     local_regions = goal_locations(options)
     local_phenac = local_regions[Regions.phenac].copy()
+    local_pyrite = local_regions[Regions.pyrite].copy()
     local_agate = local_regions[Regions.agate].copy()
     local_relic = local_regions[Regions.purify].copy()
     local_tower = local_regions[Regions.pre_final].copy()
@@ -763,10 +767,11 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
     # Dynamic allocations of locally created Dicts for all game locations
     local_phenac[trainer] = starter_trainer_locations[trainer]
     local_phenac[starter] = starter_pokemon_captured[starter]
-    if options.shadow_pokemon_as_items == True and False: # Will always return false as option needs to currently be ignored, will be used once shadow pokemon can be items in Multiworld
-        local_relic.update(starter_pokemon_purified)
-    else:
-        local_relic[purified] = starter_pokemon_purified[purified]
+    if options.goal != Goal.option_mirorb:
+        if options.shadow_pokemon_as_items == True and False: # Will always return false as option needs to currently be ignored, will be used once shadow pokemon can be items in Multiworld
+            local_relic.update(starter_pokemon_purified)
+        else:
+            local_relic[purified] = starter_pokemon_purified[purified]
 
     if (options.postgame_shadow_pokemon and options.goal != Goal.option_mirorb) or options.goal == Goal.option_purify_all_pokemon:
         local_relic.update(postgame_purify)
@@ -782,6 +787,9 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
 
     local_regions[Regions.phenac] = local_phenac
     local_regions[Regions.pyrite_cave] = local_cave
+    if options.goal >= Goal.option_dakim:
+        local_pyrite.update(pyrite_locations_1)
+        local_regions[Regions.pyrite] = local_pyrite
     if options.goal >= Goal.option_venus:
         local_relic.update(purify_location_region_2)
         local_agate.update(agate_locations_3)

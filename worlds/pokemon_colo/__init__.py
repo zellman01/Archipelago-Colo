@@ -6,7 +6,7 @@ from typing import Dict, ClassVar, List, Any
 from .Options import *
 from .Locations import ColosseumLocation, all_locations, set_location_options
 from .Items import ColosseumItem, all_items, base_id, filler, set_items_used
-from .Regions import colo_regions_all
+from .Regions import get_region_list
 from .Rules import ColosseumRules
 from .Strings import Categories, Items, Events, Locations
 from .Presets import option_presets
@@ -147,11 +147,12 @@ class ColosseumWorld(World):
         self.regions = set_location_options(self.options)
         self.used_items = set_items_used(self.options)
 
-    def create_regions(self) -> None:        
-        for name in colo_regions_all.keys():
+    def create_regions(self) -> None:
+        regions = get_region_list(self.options)
+        for name in regions.keys():
             self.multiworld.regions.append(Region(name, self.player, self.multiworld))
 
-        for region_name, region_connections in colo_regions_all.items():
+        for region_name, region_connections in regions.items():
             region = self.get_region(region_name)
             region.add_exits(region_connections)
             region.add_locations({
@@ -204,22 +205,24 @@ class ColosseumWorld(World):
 
     def event_items(self) -> None:
         # Set event items
-        defeat_dakim_loc = self.multiworld.get_location(Locations.Misc.dakim_defeated, self.player)
-        dakim_event = ColosseumItem(Items.Progression.dakim_defeated, ItemClassification.progression, self.item_name_to_id[Items.Progression.dakim_defeated], self.player)
-        if not defeat_dakim_loc.locked: # Make sure that the location is not already locked from the goal possibly being placed in this item spot
-            defeat_dakim_loc.place_locked_item(dakim_event)
-            self.items_created += 1
-        
         defeat_mirorb_loc = self.multiworld.get_location(Locations.Misc.mirorb_defeated, self.player)
-        mirorb_event = ColosseumItem(Items.Progression.mirorb_defeated, ItemClassification.progression, self.item_name_to_id[Items.Progression.mirorb_defeated], self.player)
+        mirorb_event = ColosseumItem(Items.Progression.mirorb_defeated, ItemClassification.progression,
+                                     self.item_name_to_id[Items.Progression.mirorb_defeated], self.player)
         if not defeat_mirorb_loc.locked:
             defeat_mirorb_loc.place_locked_item(mirorb_event)
             self.items_created += 1
+
+        if self.options.goal >= Goal.option_dakim:
+            defeat_dakim_loc = self.multiworld.get_location(Locations.Misc.dakim_defeated, self.player)
+            dakim_event = ColosseumItem(Items.Progression.dakim_defeated, ItemClassification.progression, self.item_name_to_id[Items.Progression.dakim_defeated], self.player)
+            if not defeat_dakim_loc.locked: # Make sure that the location is not already locked from the goal possibly being placed in this item spot
+                defeat_dakim_loc.place_locked_item(dakim_event)
+                self.items_created += 1
         
-        dukings_mail_read = self.multiworld.get_location(Locations.Misc.dukings_mail_read, self.player)
-        dukings_mail_event = ColosseumItem(Items.Progression.dukings_mail_read, ItemClassification.progression, self.item_name_to_id[Items.Progression.dukings_mail_read], self.player)
-        dukings_mail_read.place_locked_item(dukings_mail_event)
-        self.items_created += 1        
+            dukings_mail_read = self.multiworld.get_location(Locations.Misc.dukings_mail_read, self.player)
+            dukings_mail_event = ColosseumItem(Items.Progression.dukings_mail_read, ItemClassification.progression, self.item_name_to_id[Items.Progression.dukings_mail_read], self.player)
+            dukings_mail_read.place_locked_item(dukings_mail_event)
+            self.items_created += 1
 
         if self.options.goal >= Goal.option_ein:
             dukings_second_mail_received = self.multiworld.get_location(Locations.Misc.dukings_second_mail_received, self.player)
@@ -268,8 +271,9 @@ class ColosseumWorld(World):
 
         # Output which item has been placed at each location
         locations = self.get_locations()
+        regions = get_region_list(self.options)
         for location in locations:
-            roomid = colo_regions_all[location.parent_region.name]
+            roomid = regions[location.parent_region.name]
             item_info = {
                 "player": location.item.player,
                 "name": location.item.name,

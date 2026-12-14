@@ -82,6 +82,8 @@ class ColosseumRandomizer:
         #    item = PokemonItem(dol_data, id)
         #    item.change_pocket(0)
 
+        # Set the AP ITEM to not go into any pocket
+        PokemonItem(dol_data, 84).change_pocket(0)
         # Inject custom code
         logger.info("Injecting code into the game")
         self.inject_custom_code(dol_data)

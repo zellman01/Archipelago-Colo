@@ -145,6 +145,7 @@ class ColosseumRandomizer:
 
         # Handle rest of game randomization/AP related modifications to files
         # D4 - Realgam Tower/Construction Site
+        logger.info("Modifying Construction Site")
         D4_out = self.gcm.read_file_data("files/D4_out.fsys")
         D4_out_fsys = FsysFile("D4_out.fsys", D4_out)
         D4_out_scd = D4_out_fsys.get_entry_by_filename("D4_out", FileType.SCD)
@@ -174,6 +175,37 @@ class ColosseumRandomizer:
             D4_out_msg.encode()
 
         self.gcm.changed_files["files/D4_out.fsys"] = D4_out_fsys.save()
+
+        # Phenac City Outside
+        logger.info("Modifying Phenac City Outside")
+        M1_out = self.gcm.read_file_data("files/M1_out.fsys")
+        M1_out_fsys = FsysFile("M1_out.fsys", M1_out)
+        M1_out_scd = M1_out_fsys.get_entry_by_filename("M1_out", FileType.SCD)
+        M1_out_msg = M1_out_fsys.get_entry_by_filename("M1_out", FileType.MSG)
+        kaid_item = self.retrieve_item_name(Locations.Misc.tm41)
+        kaid_item_id = self.get_item_id(Locations.Misc.tm41)
+
+        if isinstance(M1_out_scd, SCD):
+            M1_out_scd.decode()
+            script = PokemonScript(M1_out_scd)
+            # Block out Construction Site access from the game
+            script.replace_instruction(0x74fb, 0x0, 0x0)
+            script.replace_instruction(0x7501, 0x0, 0x0)
+            script.replace_instruction(0x7507, 0x0, 0x0)
+            # Should stop Wes always running from Rui
+            script.replace_instruction(0x7B64, 0x8, 0x02000003DF)
+            # Replace the item from Kaid
+            script.modify_script_item(0x793B, kaid_item_id)
+            M1_out_scd.encode()
+
+        if isinstance(M1_out_msg, StringTable):
+            M1_out_msg.decode()
+            msg1 = PokemonString(M1_out_msg, 20231, 0)
+            msg1.modify_string(f"{kaid_item}")
+            msg1.encode_to_iso()
+            M1_out_msg.encode()
+
+        self.gcm.changed_files["files/M1_out.fsys"] = M1_out_fsys.save()
 
         # Outpost Stand (PoC for modifying what battle gets called)
         #S1_out = self.gcm.read_file_data("files/S1_out.fsys")

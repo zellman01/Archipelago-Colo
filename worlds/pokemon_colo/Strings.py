@@ -216,6 +216,7 @@ class Locations:
         espeon_umbreon = "Start - Obtain Espeon and Umbreon"
         rui = "Phenac City - Rui Saved"
         complete_pre_gym = "Pre Gym - Finish Pre Gym"
+        strategy_memo = "Pre Gym - Obtain the Strategy Memo"
         dakim_defeated = "Mt. Battle cleared"
         mirorb_defeated = "Pyrite Cave Miror Hideout cleared"
         tm41 = "Phenac City - Obtain TM41"

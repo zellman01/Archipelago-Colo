@@ -132,7 +132,8 @@ starter_trainer_locations_1: Dict[str, PCLocData] = {
 }
 
 pregym_locations: Dict[str, PCLocData] = {
-    Locations.Misc.complete_pre_gym: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=7), type=PCLocType.EVENT, map_id=[PREGYM_ID]),
+    Locations.Misc.strategy_memo: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECA, bit_pos=1), type=PCLocType.EVENT, map_id=[PREGYM_ID]),
+    Locations.Misc.complete_pre_gym: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BEC9, bit_pos=0), type=PCLocType.EVENT, map_id=[PREGYM_ID]),
     Locations.Trainers.botan: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=4), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
     Locations.Trainers.liqui: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=5), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
     Locations.Trainers.dugo: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=6), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),

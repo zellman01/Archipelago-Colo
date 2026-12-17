@@ -314,7 +314,7 @@ class ColosseumRules:
         return state.has(Items.Progression.gear, self.player) and state.has(Items.Progression.colosseum_unlock, self.player)
 
     def access_phenac_colosseum(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.colosseum_unlock, self.player, 2)
+        return state.has(Items.Progression.colosseum_unlock, self.player, 2) and self.access_pyrite(state)
 
     def colosseum_round_unlocks(self, state: CollectionState, /, *, amount = 1, pyrite = False, phenac = False) -> bool:
         if self.options.colosseum_sanity != ColosseumSanity.option_restricted: # Case of if the colosseum round unlock items are not in the world

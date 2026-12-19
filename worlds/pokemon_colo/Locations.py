@@ -138,9 +138,14 @@ pregym_locations: Dict[str, PCLocData] = {
     Locations.Trainers.liqui: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=5), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
     Locations.Trainers.dugo: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=6), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
     Locations.Trainers.gwin: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0X1BECA, bit_pos=7), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
+}
+
+pregym_location_justy: Dict[str, PCLocData] = {
     Locations.Trainers.justy: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECD, bit_pos=6), type=PCLocType.TRAINER, map_id=[PREGYM_ID]),
     Locations.Misc.tm27: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECD, bit_pos=6), type=PCLocType.ITEM, map_id=[PREGYM_ID])
 }
+
+all_pregym_locations = pregym_locations | pregym_location_justy
 
 phenac_colosseum_r1_locations: Dict[str, PCLocData] = {
     Locations.Misc.tm18: None,
@@ -630,7 +635,7 @@ postgame_purify: Dict[str, PCLocData] = {
 
 # Create helper variables to not have all_locations be so long
 starter_pokemon = starter_trainer_locations | starter_pokemon_captured | starter_pokemon_purified | starter_trainer_locations_1
-all_phenac = phenac_locations | pregym_locations | phenac_colosseum_locations
+all_phenac = phenac_locations | all_pregym_locations | phenac_colosseum_locations
 all_pyrite = pyrite_locations | pyrite_locations_1 | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations
 all_agate = all_agate_locations | relic_stone_locations
 all_postgame = postgame_purify
@@ -753,6 +758,7 @@ def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]
 def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]:
     local_regions = goal_locations(options)
     local_phenac = local_regions[Regions.phenac].copy()
+    local_pregym = local_regions[Regions.phenac_city_pregym].copy()
     local_pyrite = local_regions[Regions.pyrite].copy()
     local_agate = local_regions[Regions.agate].copy()
     local_relic = local_regions[Regions.purify].copy()

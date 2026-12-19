@@ -414,7 +414,7 @@ class ColosseumRules:
         return state.has(Items.Progression.red_id, self.player) and state.has(Items.Progression.green_id, self.player) and state.has(Items.Progression.blue_id, self.player) and state.has(Items.Progression.yellow_id, self.player)
 
     def do_justy(self, state: CollectionState) -> bool:
-        return state.has_group(Categories.shadow_pokemon, self.player, 4)
+        return state.has_group(Categories.shadow_pokemon, self.player, 4) and state.has(Items.Progression.dakim_defeated, self.player)
 
     def get_elevator_key(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.jail_key, self.player)

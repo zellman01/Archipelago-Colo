@@ -207,6 +207,21 @@ class ColosseumRandomizer:
 
         self.gcm.changed_files["files/M1_out.fsys"] = M1_out_fsys.save()
 
+        # Pyrite Town Colosseum
+        logger.info("Modifying Pyrite Town Colosseum")
+        M2_enter_1F = self.gcm.read_file_data("files/M2_enter_1F.fsys")
+        M2_enter_1F_fsys = FsysFile("M2_enter_1F.fsys", M2_enter_1F)
+        M2_enter_1F_scd = M2_enter_1F_fsys.get_entry_by_filename("M2_enter_1F", FileType.SCD)
+        tm06_item_id = self.get_item_id(Locations.Misc.tm06)
+
+        if isinstance(M2_enter_1F_scd, SCD):
+            M2_enter_1F_scd.decode()
+            script = PokemonScript(M2_enter_1F_scd)
+            script.modify_script_item(0x1156, tm06_item_id)
+            script.modify_script_item(0x1235, tm06_item_id)
+            M2_enter_1F_scd.encode()
+
+        self.gcm.changed_files["files/M2_enter_1F.fsys"] = M2_enter_1F_fsys.save()
         # Outpost Stand (PoC for modifying what battle gets called)
         #S1_out = self.gcm.read_file_data("files/S1_out.fsys")
         #S1_out_fsys = FsysFile("S1_out.fsys", S1_out)

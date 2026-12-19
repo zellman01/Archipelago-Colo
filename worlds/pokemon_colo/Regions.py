@@ -1,6 +1,6 @@
 from typing import Dict, List
 
-from .Options import ColosseumOptions, Goal
+from .Options import ColosseumOptions, Goal, Rematches
 from .Strings import Regions
 
 colo_regions_all: Dict[str, List[str]] = {
@@ -52,7 +52,7 @@ colo_regions_all: Dict[str, List[str]] = {
     Regions.snagem: []
 }
 
-colo_regions_mirorb: Dict[str, List[str]] = {
+colo_regions_start: Dict[str, List[str]] = {
     Regions.menu: [Regions.phenac, Regions.outside_city, Regions.pyrite, Regions.construction],
     Regions.phenac: [Regions.phenac_city_pregym, Regions.phenac_colosseum],
     Regions.phenac_city_pregym: [],
@@ -73,42 +73,18 @@ colo_regions_mirorb: Dict[str, List[str]] = {
     Regions.construction: [],
 }
 
-colo_regions_dakim: Dict[str, List[str]] = {
-    Regions.menu: [Regions.rematch, Regions.phenac, Regions.outside_city, Regions.pyrite, Regions.construction, Regions.agate, Regions.mt_battle],
-    Regions.phenac: [Regions.phenac_city_pregym, Regions.phenac_colosseum],
-    Regions.phenac_city_pregym: [],
-    Regions.phenac_colosseum: [Regions.phenac_colosseum_r2],
-    Regions.phenac_colosseum_r2: [Regions.phenac_colosseum_r3],
-    Regions.phenac_colosseum_r3: [Regions.phenac_colosseum_r4],
-    Regions.phenac_colosseum_r4: [],
-    Regions.outside_city: [],
-    Regions.pyrite: [Regions.pyrite_building, Regions.pyrite_colosseum, Regions.pyrite_jail_cell],
-    Regions.pyrite_building: [Regions.pyrite_cave],
-    Regions.pyrite_cave: [],
-    Regions.pyrite_colosseum: [Regions.pyrite_colosseum_r1],
-    Regions.pyrite_colosseum_r1: [Regions.pyrite_colosseum_r2],
-    Regions.pyrite_colosseum_r2: [Regions.pyrite_colosseum_r3],
-    Regions.pyrite_colosseum_r3: [Regions.pyrite_colosseum_r4],
-    Regions.pyrite_colosseum_r4: [],
-    Regions.rematch: [Regions.rematches_mirorb],
-    Regions.rematches_mirorb: [],
-    Regions.pyrite_jail_cell: [],
-    Regions.construction: [],
-    Regions.agate: [Regions.purify],
-    Regions.purify: [],
-    Regions.mt_battle: [],
-}
+def construct_region_list(options: ColosseumOptions) -> Dict[str, List[str]]:
+    regions: Dict[str, List[str]] = colo_regions_start.copy()
+    if options.goal >= Goal.option_dakim:
+        regions[Regions.menu].append(Regions.agate)
+        regions[Regions.menu].append(Regions.mt_battle)
+        regions[Regions.agate] = []
+        regions[Regions.purify] = []
+        regions[Regions.mt_battle] = []
+        if options.rematches == Rematches.option_true:
+            regions[Regions.menu].append(Regions.rematch)
+            regions[Regions.rematch] = [Regions.rematches_mirorb]
+            regions[Regions.rematches_mirorb] = []
+        regions[Regions.agate].append(Regions.purify)
 
-def get_region_list(options: ColosseumOptions) -> Dict[str, List[str]]:
-    if options.goal == Goal.option_mirorb:
-        return colo_regions_mirorb
-    elif options.goal == Goal.option_dakim:
-        return colo_regions_dakim
-    elif options.goal == Goal.option_venus:
-        return colo_regions_all
-    elif options.goal == Goal.option_ein:
-        return colo_regions_all
-    elif options.goal == Goal.option_evice:
-        return colo_regions_all
-    else:
-        return colo_regions_all
+    return regions

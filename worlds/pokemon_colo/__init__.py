@@ -6,7 +6,7 @@ from typing import Dict, ClassVar, List, Any
 from .Options import *
 from .Locations import ColosseumLocation, all_locations, set_location_options
 from .Items import ColosseumItem, all_items, base_id, filler, set_items_used
-from .Regions import get_region_list
+from .Regions import construct_region_list
 from .Rules import ColosseumRules
 from .Strings import Categories, Items, Events, Locations
 from .Presets import option_presets
@@ -69,6 +69,7 @@ class ColosseumWorld(World):
     item_name_to_id = {item["name"]: i + base_id for i, item in enumerate(all_items)}
     location_name_to_id = {location: i + base_id for i, location in enumerate(all_locations.keys())}
     settings: ClassVar[PokemonColosseumSettings]
+    region_list: Dict[str, List[str]]
     web = ColosseumWeb()
 
     item_name_groups = {
@@ -148,11 +149,11 @@ class ColosseumWorld(World):
         self.used_items = set_items_used(self.options)
 
     def create_regions(self) -> None:
-        regions = get_region_list(self.options)
-        for name in regions.keys():
+        self.region_list = construct_region_list(self.options)
+        for name in self.region_list.keys():
             self.multiworld.regions.append(Region(name, self.player, self.multiworld))
 
-        for region_name, region_connections in regions.items():
+        for region_name, region_connections in self.region_list.items():
             region = self.get_region(region_name)
             region.add_exits(region_connections)
             region.add_locations({
@@ -271,9 +272,8 @@ class ColosseumWorld(World):
 
         # Output which item has been placed at each location
         locations = self.get_locations()
-        regions = get_region_list(self.options)
         for location in locations:
-            roomid = regions[location.parent_region.name]
+            roomid = self.region_list[location.parent_region.name]
             item_info = {
                 "player": location.item.player,
                 "name": location.item.name,

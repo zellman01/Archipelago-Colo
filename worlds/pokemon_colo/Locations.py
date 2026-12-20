@@ -356,7 +356,12 @@ pyrite_cave_miror_hideout: Dict[str, PCLocData] = {
     Locations.Misc.ein_file_p: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE62, bit_pos=7), type=PCLocType.ITEM, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Trainers.mirorb: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=3), type=PCLocType.TRAINER, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Misc.mirorb_defeated: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=3), type=PCLocType.EVENT, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
-    Locations.ShadowPokemon.sudowoodo_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07B, bit_pos=6), type=PCLocType.SHADOW, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
+    Locations.ShadowPokemon.sudowoodo_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07B, bit_pos=6), type=PCLocType.SHADOW, map_id=[PYRITE_CAVE_HIDEOUT_ID])
+}
+
+pyrite_cave_miror_hideout_after_boss: Dict[str, PCLocData] = {
+    Locations.Misc.plusle: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=5), type=PCLocType.EVENT, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
+    Locations.Misc.ein_file_p: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE62, bit_pos=7), type=PCLocType.ITEM, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Chests.pyrite_cave_chest_9: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C084, bit_pos=1), type=PCLocType.CHEST, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Chests.pyrite_cave_chest_10: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5D, bit_pos=5), type=PCLocType.CHEST, map_id=[PYRITE_CAVE_HIDEOUT_ID])
 }
@@ -636,7 +641,7 @@ postgame_purify: Dict[str, PCLocData] = {
 # Create helper variables to not have all_locations be so long
 starter_pokemon = starter_trainer_locations | starter_pokemon_captured | starter_pokemon_purified | starter_trainer_locations_1
 all_phenac = phenac_locations | all_pregym_locations | phenac_colosseum_locations
-all_pyrite = pyrite_locations | pyrite_locations_1 | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations
+all_pyrite = pyrite_locations | pyrite_locations_1 | pyrite_colosseum_locations | pyrite_building_locations | pyrite_cave_locations | pyrite_cave_miror_hideout_after_boss
 all_agate = all_agate_locations | relic_stone_locations
 all_postgame = postgame_purify
 
@@ -793,13 +798,15 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
         local_regions[Regions.phenac_colosseum_r4] = phenac_colosseum_r4_locations
 
     local_regions[Regions.phenac] = local_phenac
-    local_regions[Regions.pyrite_cave] = local_cave
     if options.goal >= Goal.option_dakim:
+        local_cave.update(pyrite_cave_miror_hideout_after_boss)
         local_pyrite.update(pyrite_locations_1)
         local_regions[Regions.pyrite] = local_pyrite
     if options.goal >= Goal.option_venus:
+        local_pregym.update(pregym_location_justy)
         local_relic.update(purify_location_region_2)
         local_agate.update(agate_locations_3)
+        local_regions[Regions.phenac_city_pregym] = local_pregym
         local_mt_battle.update(mt_battle_1_locations)
     if options.goal >= Goal.option_ein:
         local_relic.update(purify_location_region_3)
@@ -809,6 +816,7 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
         local_regions[Regions.pre_final] = local_tower
         local_regions[Regions.agate] = local_agate
 
+    local_regions[Regions.pyrite_cave] = local_cave
     local_regions[Regions.purify] = local_relic
     # Needs to be ignored if the goal is Miror B, as rematches are only possible after Miror B
     if options.rematches and options.goal != Goal.option_mirorb:

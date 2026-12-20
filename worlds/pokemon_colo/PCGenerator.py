@@ -23,6 +23,7 @@ from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, AP_ITEM_ID
 from .GameItemList import GameItems
 from .TreasureIDMap import Chests
 from .Strings import Locations
+from .Options import PhenacStarterChoice
 
 class ColosseumRandomizer:
     def __init__(self, iso_path: str, randomized_output_file_path: str, ap_output_data: bytes, debug_flag=False):
@@ -183,6 +184,9 @@ class ColosseumRandomizer:
         M1_out_msg = M1_out_fsys.get_entry_by_filename("M1_out", FileType.MSG)
         kaid_item = self.retrieve_item_name(Locations.Misc.tm41)
         kaid_item_id = self.get_item_id(Locations.Misc.tm41)
+        verde_info = {"fight_loc": 0xAB1B, "defeat_loc": 0xAB9D, "fight_id": 0X020000001B, "defeat_flag": 0x02000009D2}
+        rosso_info = {"fight_loc": 0xADCA, "defeat_loc": 0xAE4C, "fight_id": 0x020000001E, "defeat_flag": 0x02000009D3}
+        bluno_info = {"fight_loc": 0xB079, "defeat_loc": 0xB0FB, "fight_id": 0x0200000021, "defeat_flag": 0x02000009D4}
 
         if isinstance(M1_out_scd, SCD):
             M1_out_scd.decode()
@@ -195,6 +199,23 @@ class ColosseumRandomizer:
             script.replace_instruction(0x7B64, 0x8, 0x02000003DF)
             # Replace the item from Kaid
             script.modify_script_item(0x793B, kaid_item_id)
+            starter_fight_id = 0x0
+            defeat_flag = 0x0
+            if self.output_data["PhenacStarter"] == PhenacStarterChoice.option_bayleaf:
+                starter_fight_id = verde_info["fight_id"]
+                defeat_flag = verde_info["defeat_flag"]
+            elif self.output_data["PhenacStarter"] == PhenacStarterChoice.option_quilava:
+                starter_fight_id = rosso_info["fight_id"]
+                defeat_flag = rosso_info["defeat_flag"]
+            elif self.output_data["PhenacStarter"] == PhenacStarterChoice.option_croconaw:
+                starter_fight_id = bluno_info["fight_id"]
+                defeat_flag = bluno_info["defeat_flag"]
+            script.replace_instruction(verde_info["fight_loc"], 0x8, starter_fight_id)
+            script.replace_instruction(verde_info["defeat_loc"], 0x8, defeat_flag)
+            script.replace_instruction(rosso_info["fight_loc"], 0x8, starter_fight_id)
+            script.replace_instruction(rosso_info["defeat_loc"], 0x8, defeat_flag)
+            script.replace_instruction(bluno_info["fight_loc"], 0x8, starter_fight_id)
+            script.replace_instruction(bluno_info["defeat_loc"], 0x8, defeat_flag)
             M1_out_scd.encode()
 
         if isinstance(M1_out_msg, StringTable):

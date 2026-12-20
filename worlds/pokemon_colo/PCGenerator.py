@@ -168,8 +168,7 @@ class ColosseumRandomizer:
             msg1.encode_to_iso()
 
             msg2 = PokemonString(D4_out_msg, 23678, 0)
-            msg2.modify_string(f"got {gear_item}")
-            msg2.enable_character_name()
+            msg2.modify_string(f"got a check")
             msg2.enable_dialog_end()
             msg2.encode_to_iso()
             D4_out_msg.encode()

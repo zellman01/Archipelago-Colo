@@ -266,7 +266,7 @@ prog_items_region_1: List[ItemDesc] = [
     {'name': Items.Progression.agate_unlock,
      'count': 1,
      'classification': ItemClassification.progression,
-     'data': None},
+     'data': PCItemData(item_id=100002, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.mt_battle_unlock,
      'count': 1,
      'classification': ItemClassification.progression,

@@ -242,6 +242,21 @@ class ColosseumRandomizer:
 
         self.gcm.changed_files["files/M1_stadium_1F.fsys"] = M1_stadium_1F_fsys.save()
 
+        # Pryite Town Outside
+        logger.info("Modifying Pyrite Town Outside")
+        M2_out = self.gcm.read_file_data("files/M2_out.fsys")
+        M2_out_fsys = FsysFile("M2_out.fsys", M2_out)
+        M2_out_scd = M2_out_fsys.get_entry_by_filename("M2_out", FileType.SCD)
+
+        if isinstance(M2_out_scd, SCD):
+            M2_out_scd.decode()
+            script = PokemonScript(M2_out_scd)
+            # Remove getting Agate Village from the game
+            script.replace_instruction(0x8984, 0x3, 0x820002)
+            M2_out_scd.encode()
+
+        self.gcm.changed_files["files/M2_out.fsys"] = M2_out_fsys.save()
+
         # Pyrite Town Colosseum
         logger.info("Modifying Pyrite Town Colosseum")
         M2_enter_1F = self.gcm.read_file_data("files/M2_enter_1F.fsys")

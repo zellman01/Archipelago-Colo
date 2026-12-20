@@ -227,6 +227,21 @@ class ColosseumRandomizer:
 
         self.gcm.changed_files["files/M1_out.fsys"] = M1_out_fsys.save()
 
+        # Phenac Colosseum
+        logger.info("Modifying Phenac Colosseum")
+        M1_stadium_1F = self.gcm.read_file_data("files/M1_stadium_1F.fsys")
+        M1_stadium_1F_fsys = FsysFile("M1_stadium_1F.fsys", M1_stadium_1F)
+        M1_stadium_1F_scd = M1_stadium_1F_fsys.get_entry_by_filename("M1_stadium_1F", FileType.SCD)
+
+        if isinstance(M1_stadium_1F_scd, SCD):
+            M1_stadium_1F_scd.decode()
+            script = PokemonScript(M1_stadium_1F_scd)
+            # Allow shadow pokemon into the stadium
+            script.replace_instruction(0x171E, 0x06, 0x0000175B)
+            M1_stadium_1F_scd.encode()
+
+        self.gcm.changed_files["files/M1_stadium_1F.fsys"] = M1_stadium_1F_fsys.save()
+
         # Pyrite Town Colosseum
         logger.info("Modifying Pyrite Town Colosseum")
         M2_enter_1F = self.gcm.read_file_data("files/M2_enter_1F.fsys")

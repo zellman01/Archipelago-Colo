@@ -338,7 +338,7 @@ pyrite_cave_after_sewers_locations: Dict[str, PCLocData] = {
     Locations.Trainers.zalo: PCLocData(ram_info=[zalo_ram, zalo1_ram], type=PCLocType.TRAINER, map_id=[PYRITE_CAVE_AFTER_SEWERS_ID]),
     Locations.Trainers.derid: PCLocData(ram_info=[derid_ram, derid1_ram], type=PCLocType.TRAINER, map_id=[PYRITE_CAVE_AFTER_SEWERS_ID]),
     Locations.ShadowPokemon.swablu_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07B, bit_pos=5), type=PCLocType.SHADOW, map_id=[PYRITE_CAVE_AFTER_SEWERS_ID]),
-    Locations.Chests.pyrite_cave_chest_11: PCLocData(ram_info=[], type=PCLocType.CHEST, map_id=[PYRITE_CAVE_AFTER_SEWERS_ID])
+    Locations.Chests.pyrite_cave_chest_11: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE5D, bit_pos=0), type=PCLocType.CHEST, map_id=[PYRITE_CAVE_AFTER_SEWERS_ID])
 }
 
 pyrite_cave_north_sewers_locations: Dict[str, PCLocData] = {

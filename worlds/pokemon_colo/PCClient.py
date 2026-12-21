@@ -177,7 +177,7 @@ class PCContext(BaseContext):
         return not (byte1 == 0x80 and byte2 == 0x7F and ((byte3 == 0x25 and (byte4 == 0x5c or byte4 == 0xA8)) or (byte3 == 0x1F and byte4 == 0xB8) or (byte3 == 0x36 and byte4 == 0xE0)))
 
     def in_combat(self):
-        return read_byte(IN_BATTLE) != 0x11
+        return read_byte(IN_BATTLE) == 0x11
 
     def get_map_id(self) -> int:
         """
@@ -364,7 +364,7 @@ class PCContext(BaseContext):
                     bit = bits(ram_data)
                     if bit[ram_info.bit_pos]:
                         return True
-            case PCLocType.CHEST | PCLocType.EVENT:
+            case PCLocType.CHEST | PCLocType.EVENT | PCLocType.ITEM:
                 bit = bits(ram_data)
                 if bit[ram_info.bit_pos]:
                     return True

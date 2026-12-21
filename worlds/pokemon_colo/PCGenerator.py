@@ -9,6 +9,7 @@ from CommonClient import logger
 from gclib.gcm import GCM
 
 from worlds.pokemon_colo import ColosseumSanity, Goal
+from worlds.pokemon_colo.TrainerList import TrainerList
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonScript import PokemonScript
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonString import PokemonString
 from .iso_helper.IsoPokemonDefinitions.PokemonItem import PokemonItem
@@ -125,8 +126,11 @@ class ColosseumRandomizer:
             ps2.encode_to_iso()
             # Changes Willie's pokemon species to random pokemon (PoC)
             logger.info("Modifying trainer pokemon")
-            willie_data = TrainerPokemon(238, common_rel)
-            willie_data.generation(2, diff, random)
+            boss_region_int = self.output_data["Goal"]
+            for trainer in TrainerList:
+                if trainer.boss_region <= boss_region_int: # Make sure we are only changing the trainers valid for the multiworld
+                    trainer_data = TrainerPokemon(trainer.first_pokemon, common_rel)
+                    trainer_data.generation(trainer.pokemon_amount, diff, random)
             # Get ID of all chests
             logger.info("Modifying treasures")
             chestrange = range (0,74)

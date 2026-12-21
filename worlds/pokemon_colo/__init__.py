@@ -183,6 +183,7 @@ class ColosseumWorld(World):
            self.shadow_pokemon_event_item()
         if self.options.colosseum_sanity != ColosseumSanity.option_off:
             self.colosseum_items()
+        self.unlock_items()
 
     def shadow_pokemon_event_item(self) -> None:
         total_created = 0
@@ -214,6 +215,25 @@ class ColosseumWorld(World):
         for _ in range(required_colo_unlock_amount):
             created_items.append(self.create_item(Items.Progression.colosseum_unlock))
             self.items_created += 1
+        self.multiworld.itempool += created_items
+
+    def unlock_items(self) -> None:
+        created_items: List[ColosseumItem] = []
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            required_progressive_unlock_amount = 0
+            if self.options.goal == Goal.option_mirorb: required_progressive_unlock_amount = 1
+            if self.options.goal == Goal.option_dakim: required_progressive_unlock_amount = 3
+            for _ in range(required_progressive_unlock_amount):
+                created_items.append(self.create_item(Items.Progression.region_unlock))
+                self.items_created += 1
+        else:
+            if self.options.goal >= Goal.option_mirorb:
+                created_items.append(self.create_item(Items.Progression.pyrite_unlock))
+                self.items_created += 1
+            if self.options.goal >= Goal.option_dakim:
+                created_items.append(self.create_item(Items.Progression.agate_unlock))
+                created_items.append(self.create_item(Items.Progression.mt_battle_unlock))
+                self.items_created += 2
         self.multiworld.itempool += created_items
 
 
@@ -319,6 +339,7 @@ class ColosseumWorld(World):
             "PostgameShadowPokemon": self.options.postgame_shadow_pokemon.value,
             "MirakleB": self.options.mirakle_b.value,
             "Rematches": self.options.rematches.value,
+            "RegionUnlock": self.options.region_unlock_setting.value,
             "Seed": self.multiworld.seed,
             "TotalLocations": self.location_count(),
             "Version": CLIENT_VERSION,

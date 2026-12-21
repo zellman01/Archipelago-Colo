@@ -239,12 +239,12 @@ post_game_shadows: List[ItemDesc] = [ # Same as above
 
 # Outskirt Stand to Pyrite Town
 prog_items_region_0: List[ItemDesc] = [
-    #{'name': Items.Progression.region_unlock,
-    # 'count': 4,
-    # 'classification': ItemClassification.progression,
-    # 'data': None},
+    {'name': Items.Progression.region_unlock,
+     'count': 0, # Handled by unlock_items
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=100000, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.pyrite_unlock,
-     'count': 1,
+     'count': 0, # Handled by unlock_items
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=100001, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.colosseum_unlock,
@@ -264,11 +264,11 @@ prog_items_region_0: List[ItemDesc] = [
 # Agate Village to Mt. Battle
 prog_items_region_1: List[ItemDesc] = [
     {'name': Items.Progression.agate_unlock,
-     'count': 1,
+     'count': 0, # Handled by unlock_items
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=100002, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.mt_battle_unlock,
-     'count': 1,
+     'count': 0, # Handled by unlock_items
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=100003, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.f_disk,

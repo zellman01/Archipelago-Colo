@@ -12,6 +12,7 @@ option_presets = {
         "mirakle_b": False,
         "rematches": False,
         #"colosseum_sanity": 0,
+        "region_unlock_setting": 0,
     },
     "Default Quilava": {
         "goal": 1,
@@ -26,6 +27,7 @@ option_presets = {
         "mirakle_b": False,
         "rematches": False,
         #"colosseum_sanity": 0,
+        "region_unlock_setting": 0,
     },
     "Default Croconaw": {
         "goal": 1,
@@ -40,5 +42,6 @@ option_presets = {
         "mirakle_b": False,
         "rematches": False,
         #"colosseum_sanity": 0,
+        "region_unlock_setting": 0,
     }
 }

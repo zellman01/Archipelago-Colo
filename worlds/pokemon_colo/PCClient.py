@@ -96,6 +96,10 @@ class PCContext(BaseContext):
         self.tower_unlock = None
         self.purify_unlock = None
         self.trainer_win = False
+        # What regions are unlocked
+        self.pyrite = False
+        self.agate = False
+        self.mt_battle = False
 
     async def disconnect(self, allow_autoreconnect: bool = False):
         """
@@ -429,14 +433,22 @@ class PCContext(BaseContext):
     async def progression_items(self, prog_item: ItemDesc) -> bool:
         was_successful = False
         match prog_item["data"].item_id:
+            case 100000: # Progressive Unlock
+                unlocks_received = 0
+                for item in self.items_received:
+                    if self.item_names.lookup_in_game(item.item) == prog_item["name"]: unlocks_received += 1
+                if unlocks_received >= 1 and not self.pyrite : await self.handle_region_unlock(pyrite=True)
+                if unlocks_received >= 2 and not self.agate: await self.handle_region_unlock(agate=True)
+                if unlocks_received >= 3 and not self.mt_battle: await self.handle_region_unlock(mt_battle=True)
+                was_successful = True
             case 100001: # Pyrite Unlock
-                await self.enable_story_bit(6, ptr_addr(PRIMARY_POINTER, 0x1C0FE))
+                await self.handle_region_unlock(pyrite=True)
                 was_successful = True
             case 100002: # Agate Unlock
-                await self.enable_story_bit(4, ptr_addr(PRIMARY_POINTER, 0x1C0ED))
+                await self.handle_region_unlock(agate=True)
                 was_successful = True
             case 100003: # Mt Battle Unlock
-                await self.enable_story_bit(5, ptr_addr(PRIMARY_POINTER, 0x1BED3))
+                await self.handle_region_unlock(mt_battle=True)
                 was_successful = True
         return was_successful
 
@@ -445,6 +457,16 @@ class PCContext(BaseContext):
             raise Exception("Bit number to turn on cannot be higher than 7")
         await write_bytes_and_validate(addr, int.to_bytes(read_byte(addr) | (1 << bit_num)))
 
+    async def handle_region_unlock(self, pyrite: bool = False, agate: bool = False, mt_battle: bool = False) -> None:
+        if pyrite:
+            await self.enable_story_bit(6, ptr_addr(PRIMARY_POINTER, 0x1C0FE))
+            self.pyrite = True
+        if agate:
+            await self.enable_story_bit(4, ptr_addr(PRIMARY_POINTER, 0x1C0ED))
+            self.agate = True
+        if mt_battle:
+            await self.enable_story_bit(5, ptr_addr(PRIMARY_POINTER, 0x1BED3))
+            self.mt_battle = True
 
     async def special_startup(self):
         self.ot_id = read_short(ptr_addr(PRIMARY_POINTER, PARTY_1_ID_OFFSET) + TRAINER_ID_OFFSET)

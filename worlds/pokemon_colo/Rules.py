@@ -1,7 +1,7 @@
 from typing import Dict, Callable, TYPE_CHECKING
 from BaseClasses import CollectionState
 from .Strings import Regions, Items, Locations, Categories, Events
-from .Options import ColosseumOptions, ColosseumSanity, RealgamTowerUnlock, Goal
+from .Options import ColosseumOptions, ColosseumSanity, RealgamTowerUnlock, Goal, RegionUnlockSetting
 
 if TYPE_CHECKING:
     from . import ColosseumWorld
@@ -346,6 +346,8 @@ class ColosseumRules:
         return self.colosseum_round_unlocks(state, amount = 3, phenac = True)
 
     def access_pyrite(self, state: CollectionState) -> bool:
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            return state.has(Items.Progression.region_unlock, self.player)
         return state.has(Items.Progression.pyrite_unlock, self.player)
 
     def access_second_pyrite(self, state: CollectionState) -> bool:
@@ -364,15 +366,21 @@ class ColosseumRules:
         return state.has(Items.Progression.f_disk, self.player)
 
     def access_agate(self, state: CollectionState) -> bool:
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            return state.has(Items.Progression.region_unlock, self.player, 2)
         return state.has(Items.Progression.agate_unlock, self.player)
 
     def access_relic_stone(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.small_tablet, self.player)
 
     def access_mt_battle(self, state: CollectionState) -> bool:
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            return state.has(Items.Progression.region_unlock, self.player, 3)
         return state.has(Items.Progression.mt_battle_unlock, self.player)
 
     def access_lab(self, state: CollectionState) -> bool:
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            return state.has(Items.Progression.region_unlock, self.player, 4)
         return state.has(Items.Progression.lab_unlock, self.player)
 
     def access_lab_station(self, state: CollectionState) -> bool:
@@ -406,7 +414,10 @@ class ColosseumRules:
         return state.has(Items.Progression.mirorb_defeated, self.player)
 
     def access_realgam(self, state: CollectionState) -> bool:
-        init_state = state.has(Items.Progression.final_unlock, self.player)
+        if self.options.region_unlock_setting == RegionUnlockSetting.option_progressive:
+            init_state = state.has(Items.Progression.region_unlock, self.player, 5)
+        else:
+            init_state = state.has(Items.Progression.final_unlock, self.player)
         if self.options.realgam_tower_unlock == RealgamTowerUnlock.option_vanilla: # If Realgam Tower should be unlocked the vanilla way (obtaining the Data Rom after defeating Ein)
             return init_state and state.has(Items.Progression.data_rom, self.player)
 

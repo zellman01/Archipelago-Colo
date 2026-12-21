@@ -466,7 +466,7 @@ class Items:
         green_id = "Green ID Badge"
         blue_id = "Blue ID Badge"
         yellow_id = "Yellow ID Badge"
-        #region_unlock = "Progressive Region Unlock"
+        region_unlock = "Progressive Region Unlock"
         agate_unlock = "Agate Village Unlock"
         pyrite_unlock = "Pyrite Town Unlock"
         mt_battle_unlock = "Mt. Battle Unlock"

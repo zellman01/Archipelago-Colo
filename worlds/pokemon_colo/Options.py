@@ -133,6 +133,13 @@ class ExpModifier(NamedRange):
     }
     visibility = Visibility.none
 
+class RegionUnlockSetting(Choice):
+    """Chooses how to unlock different cities/towns in the game. Either a progressive setting, or direct unlocks (like Agate Unlock)."""
+    display_name = "Region Unlock Setting"
+    option_progressive = 0
+    option_direct = 1
+    default = 0
+
 #class PurifyAmountLocations
 # Makes every 5 or 10 purify a location
 
@@ -152,3 +159,4 @@ class ColosseumOptions(PerGameCommonOptions):
     rematches: Rematches
     randomizer: Randomizer
     expmodifier: ExpModifier
+    region_unlock_setting: RegionUnlockSetting

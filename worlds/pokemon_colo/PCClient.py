@@ -96,6 +96,8 @@ class PCContext(BaseContext):
         self.tower_unlock = None
         self.purify_unlock = None
         self.trainer_win = False
+        self.colo_win_lock = False # To prevent multiple trainer rounds in the colosseums from being sent
+
         # What regions are unlocked
         self.pyrite = False
         self.agate = False
@@ -342,6 +344,9 @@ class PCContext(BaseContext):
         if loc_data.debug is not None:
             logger.info(f"{loc_data.debug.loc_name}|{hex(loc_data.debug.ptr_offset)}|{bits(ram_data)[loc_data.debug.bit]}")
 
+        if self.colo_win_lock and not self.in_combat() and read_byte(BATTLE_WIN_CHECK) == 0x0:
+            self.colo_win_lock = False
+
         match loc_data.type:
             case PCLocType.START:
                 if cur_map == OUTSKIRT_STAND_ID:
@@ -363,6 +368,12 @@ class PCContext(BaseContext):
                         bit[ram_info.bit_pos] = bit[ram_info.bit_pos]&0 # Set the bit to 0
                         set_value = [bin(x)[2:] for x in bit]
                         write_bytes_and_validate(ptr_addr(loc_data.ram_info.ram_addr, loc_data.ram_info.ptr_offset), set_value)
+            case PCLocType.COLO_FIGHT:
+                bit = bits(ram_data)
+                if bit[ram_info.bit_pos]:
+                    if read_byte(BATTLE_WIN_CHECK) == 0x02 and not self.colo_win_lock:  # Win
+                        self.colo_win_lock = True
+                        return True
             case PCLocType.SHADOW:
                 if read_byte(IN_BATTLE):
                     bit = bits(ram_data)

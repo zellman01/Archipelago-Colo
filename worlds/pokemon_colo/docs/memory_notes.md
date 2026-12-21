@@ -221,7 +221,7 @@ Possibly the temp flag address for the game?
 ## +0x1C0EA
 
 - b0: Finished cutscene talking to Es Cade in Mayor's House (2468)
-- b3: ? (2481)
+- b3: Miror B. Peon Trudly defeated (2481)
 - b4: Miror B. Peon Trudly fight start (2482)
 - b6: Miror B. Peon Folly Defeated (2484)
 

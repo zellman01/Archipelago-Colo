@@ -11,6 +11,7 @@ class PCLocType(Enum):
     EVENT = 5
     REMATCH = 6
     LAB_FIGHT = 7
+    COLO_FIGHT = 8
 
 class PCItemType(Enum):
     NONE = -1

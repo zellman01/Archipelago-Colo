@@ -148,39 +148,39 @@ pregym_location_justy: Dict[str, PCLocData] = {
 all_pregym_locations = pregym_locations | pregym_location_justy
 
 phenac_colosseum_r1_locations: Dict[str, PCLocData] = {
-    Locations.Misc.tm18: None,
-    Locations.ColosseumTrainers.phenac_r1_1: None,
-    Locations.ColosseumTrainers.phenac_r1_2: None,
-    Locations.ColosseumTrainers.phenac_r1_3: None,
-    Locations.ColosseumTrainers.phenac_r1_4: None,
-    Locations.ColosseumTrainers.phenac_r1_win: None
+    Locations.Misc.tm18: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=7), type=PCLocType.ITEM, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r1_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=1), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r1_2: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=2), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r1_3: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=3), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r1_4: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=4), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r1_win: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=7), type=PCLocType.EVENT, map_id=[PHENAC_COLOSSEUM_ID])
 }
 
 phenac_colosseum_r2_locations: Dict[str, PCLocData] = {
-    Locations.Misc.tm11: None,
-    Locations.ColosseumTrainers.phenac_r2_1: None,
-    Locations.ColosseumTrainers.phenac_r2_2: None,
-    Locations.ColosseumTrainers.phenac_r2_3: None,
-    Locations.ColosseumTrainers.phenac_r2_4: None,
-    Locations.ColosseumTrainers.phenac_r2_win: None
+    Locations.Misc.tm11: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=6), type=PCLocType.ITEM, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r2_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=5), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r2_2: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=6), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r2_3: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C124, bit_pos=7), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r2_4: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=0), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r2_win: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=6), type=PCLocType.EVENT, map_id=[PHENAC_COLOSSEUM_ID])
 }
 
 phenac_colosseum_r3_locations: Dict[str, PCLocData] = {
-    Locations.Misc.tm19: None,
-    Locations.ColosseumTrainers.phenac_r3_1: None,
-    Locations.ColosseumTrainers.phenac_r3_2: None,
-    Locations.ColosseumTrainers.phenac_r3_3: None,
-    Locations.ColosseumTrainers.phenac_r3_4: None,
-    Locations.ColosseumTrainers.phenac_r3_win: None
+    Locations.Misc.tm19: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=5), type=PCLocType.ITEM, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r3_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=1), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r3_2: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=2), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r3_3: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=3), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r3_4: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=4), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r3_win: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=5), type=PCLocType.EVENT, map_id=[PHENAC_COLOSSEUM_ID])
 }
 
 phenac_colosseum_r4_locations: Dict[str, PCLocData] = {
-    Locations.Misc.tm22: None,
-    Locations.ColosseumTrainers.phenac_r4_1: None,
-    Locations.ColosseumTrainers.phenac_r4_2: None,
-    Locations.ColosseumTrainers.phenac_r4_3: None,
-    Locations.ColosseumTrainers.phenac_r4_4: None,
-    Locations.ColosseumTrainers.phenac_r4_win: None
+    Locations.Misc.tm22: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=4), type=PCLocType.ITEM, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r4_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=5), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r4_2: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=6), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r4_3: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12B, bit_pos=7), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r4_4: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C12A, bit_pos=0), type=PCLocType.TRAINER, map_id=[PHENAC_COLOSSEUM_ID]),
+    Locations.ColosseumTrainers.phenac_r4_win: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C122, bit_pos=4), type=PCLocType.EVENT, map_id=[PHENAC_COLOSSEUM_ID])
 }
 
 phenac_colosseum_locations = phenac_colosseum_r1_locations | phenac_colosseum_r2_locations | phenac_colosseum_r3_locations | phenac_colosseum_r4_locations
@@ -352,8 +352,6 @@ pyrite_cave_north_sewers_locations: Dict[str, PCLocData] = {
 }
 
 pyrite_cave_miror_hideout: Dict[str, PCLocData] = {
-    Locations.Misc.plusle: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=5), type=PCLocType.EVENT, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
-    Locations.Misc.ein_file_p: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE62, bit_pos=7), type=PCLocType.ITEM, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Trainers.mirorb: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=3), type=PCLocType.TRAINER, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.Misc.mirorb_defeated: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECE, bit_pos=3), type=PCLocType.EVENT, map_id=[PYRITE_CAVE_HIDEOUT_ID]),
     Locations.ShadowPokemon.sudowoodo_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07B, bit_pos=6), type=PCLocType.SHADOW, map_id=[PYRITE_CAVE_HIDEOUT_ID])

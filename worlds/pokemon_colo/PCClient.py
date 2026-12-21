@@ -188,15 +188,7 @@ class PCContext(BaseContext):
         -------------
         -1 - Not important to us
 
-        0 - Title Screen
-
-        1 - Outskirt Stand
-
-        2 - Phenac City
-
-        3 - Mayor's House
-
-        4 - Pregym
+        All others listed in constants.py
         """
         # Read all four bytes individually 
         byte1 = read_byte(MAP_ID_ADDR)
@@ -211,6 +203,8 @@ class PCContext(BaseContext):
             map = OUTSKIRT_STAND_ID
         elif byte1 == 0x80 and byte2 == 0x7E and byte3 == 0xFE and byte4 == 0x78:
             map = PHENAC_CITY_ID
+        elif byte1 == 0x80 and byte2 == 0x7F and byte3 == 0x12 and byte4 == 0xF4:
+            map = PHENAC_COLOSSEUM_ID
         elif byte1 == 0x80 and byte2 == 0x7F and byte3 == 0x10 and byte4 == 0x94:
             map = MAYOR_HOUSE_ID
         elif byte1 == 0x80 and byte2 == 0x7F and byte3 == 0x12 and byte4 == 0x5C:

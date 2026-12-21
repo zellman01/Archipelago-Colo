@@ -267,6 +267,7 @@ class ColosseumWorld(World):
             "Randomizer": self.options.randomizer.value,
             "XPModifier": self.options.expmodifier.value,
             "PhenacStarter": self.options.phenac_starter_choice.value,
+            "ColosseumSetting": self.options.colosseum_sanity.value,
             "Locations": {},
             AP_WORLD_VERSION_NAME: CLIENT_VERSION
         }

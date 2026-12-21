@@ -8,6 +8,7 @@ from CommonClient import logger
 
 from gclib.gcm import GCM
 
+from worlds.pokemon_colo import ColosseumSanity
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonScript import PokemonScript
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonString import PokemonString
 from .iso_helper.IsoPokemonDefinitions.PokemonItem import PokemonItem
@@ -227,20 +228,33 @@ class ColosseumRandomizer:
 
         self.gcm.changed_files["files/M1_out.fsys"] = M1_out_fsys.save()
 
-        # Phenac Colosseum
-        logger.info("Modifying Phenac Colosseum")
-        M1_stadium_1F = self.gcm.read_file_data("files/M1_stadium_1F.fsys")
-        M1_stadium_1F_fsys = FsysFile("M1_stadium_1F.fsys", M1_stadium_1F)
-        M1_stadium_1F_scd = M1_stadium_1F_fsys.get_entry_by_filename("M1_stadium_1F", FileType.SCD)
+        if self.output_data["ColosseumSetting"] != ColosseumSanity.option_off:
+            # Phenac Colosseum
+            logger.info("Modifying Phenac Colosseum")
+            M1_stadium_1F = self.gcm.read_file_data("files/M1_stadium_1F.fsys")
+            M1_stadium_1F_fsys = FsysFile("M1_stadium_1F.fsys", M1_stadium_1F)
+            M1_stadium_1F_scd = M1_stadium_1F_fsys.get_entry_by_filename("M1_stadium_1F", FileType.SCD)
+            tm18_item_id = self.get_item_id(Locations.Misc.tm18)
+            tm11_item_id = self.get_item_id(Locations.Misc.tm11)
+            tm19_item_id = self.get_item_id(Locations.Misc.tm19)
+            tm22_item_id = self.get_item_id(Locations.Misc.tm22)
 
-        if isinstance(M1_stadium_1F_scd, SCD):
-            M1_stadium_1F_scd.decode()
-            script = PokemonScript(M1_stadium_1F_scd)
-            # Allow shadow pokemon into the stadium
-            script.replace_instruction(0x171E, 0x06, 0x0000175B)
-            M1_stadium_1F_scd.encode()
+            if isinstance(M1_stadium_1F_scd, SCD):
+                M1_stadium_1F_scd.decode()
+                script = PokemonScript(M1_stadium_1F_scd)
+                # Allow shadow pokemon into the stadium
+                script.replace_instruction(0x171E, 0x06, 0x0000175B)
+                # Replace first reward with randomized item
+                script.modify_script_item(0x0E22, tm18_item_id)
+                # Replace second reward with randomized item
+                script.modify_script_item(0x0E9B, tm11_item_id)
+                # Replace third reward with randomized item
+                script.modify_script_item(0x0EF4, tm19_item_id)
+                # Replace fourth reward with randomized item
+                script.modify_script_item(0x0DA9, tm22_item_id)
+                M1_stadium_1F_scd.encode()
 
-        self.gcm.changed_files["files/M1_stadium_1F.fsys"] = M1_stadium_1F_fsys.save()
+            self.gcm.changed_files["files/M1_stadium_1F.fsys"] = M1_stadium_1F_fsys.save()
 
         # Pryite Town Outside
         logger.info("Modifying Pyrite Town Outside")

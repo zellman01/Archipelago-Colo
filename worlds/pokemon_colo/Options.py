@@ -79,7 +79,8 @@ class PostgameShadowPokemon(Toggle):
     visibility = Visibility.none
 
 class Difficulty(Choice):
-    """Sets the primary difficulty (modifies enemy levels and stats by a percentage) (Not fully implemented, only modifies Willie and Phenac Colosseum currently)
+    """Sets the primary difficulty (modifies enemy levels by a percentage)
+    (Not fully implemented, only modifies Willie Phenac Colosseum, and all shadow Pokémon trainers not counting the goal boss currently)
     Easy reduces levels by 10%, normal is the base game, hard increases levels by 10%, extreme increases levels by 15%"""
     display_name = "Difficulty"
     option_easy = 0

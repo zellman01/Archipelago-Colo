@@ -19,17 +19,18 @@ class Chests(enum.Enum):
     C15 = (Locations.Chests.pyrite_cave_chest_7, 15)
     C16 = (Locations.Chests.pyrite_cave_chest_6, 16)
     C17 = (Locations.Chests.pyrite_cave_chest_8, 17)
-    C18 = (Locations.Chests.pyrite_cave_chest_10, 18)
+    C18 = (Locations.Chests.pyrite_cave_chest_10, 18, 1)
     C19 = (Locations.Misc.ein_file_h, 19)
-    C20 = (Locations.Chests.agate_chest_1, 20)
-    C21 = (Locations.Chests.agate_chest_2, 21)
-    C42 = (Locations.Chests.agate_chest_3, 42)
-    C43 = (Locations.Chests.agate_chest_4, 43)
-    C47 = (Locations.Misc.f_disk, 47)
-    C56 = (Locations.Chests.pyrite_cave_chest_9, 56)
+    C20 = (Locations.Chests.agate_chest_1, 20, 1)
+    C21 = (Locations.Chests.agate_chest_2, 21, 1)
+    C42 = (Locations.Chests.agate_chest_3, 42, 1)
+    C43 = (Locations.Chests.agate_chest_4, 43, 1)
+    C47 = (Locations.Misc.f_disk, 47, 2)
+    C56 = (Locations.Chests.pyrite_cave_chest_9, 56, 1)
     C60 = (Locations.Misc.tm46, 60)
 
 
-    def __init__(self, entry: str, c_id: int) -> None:
+    def __init__(self, entry: str, c_id: int, boss_region: int = 0) -> None:
         self.location = entry
         self.id = c_id
+        self.boss_region = boss_region

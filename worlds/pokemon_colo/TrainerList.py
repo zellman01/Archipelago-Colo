@@ -22,8 +22,9 @@ class TrainerList(enum.Enum):
     BRIN = (3634, 2, Locations.ColosseumTrainers.phenac_r4_2)
     TOCK = (3641, 2, Locations.ColosseumTrainers.phenac_r4_3)
     GLAIS = (3648, 3, Locations.ColosseumTrainers.phenac_r4_4)
-    def __init__(self, first_pokemon: int, pokemon_amount: int, debug_str: str, boss_region: int = 0) -> None:
+    def __init__(self, first_pokemon: int, pokemon_amount: int, debug_str: str, boss_region: int = 0, shadow_loc: int = -1) -> None:
         self.first_pokemon = first_pokemon
         self.pokemon_amount = pokemon_amount
         self.debug_str = debug_str
         self.boss_region = boss_region
+        self.shadow_loc = shadow_loc

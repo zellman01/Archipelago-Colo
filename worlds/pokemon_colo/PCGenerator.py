@@ -128,17 +128,15 @@ class ColosseumRandomizer:
             logger.info("Modifying trainer pokemon")
             boss_region_int = self.output_data["Goal"]
             for trainer in TrainerList:
-                if trainer.boss_region <= boss_region_int: # Make sure we are only changing the trainers valid for the multiworld
-                    trainer_data = TrainerPokemon(trainer.first_pokemon, common_rel)
-                    trainer_data.generation(trainer.pokemon_amount, diff, random)
+                if trainer.boss_region > boss_region_int: # Make sure we are only changing the trainers valid for the multiworld
+                    continue
+                trainer_data = TrainerPokemon(trainer.first_pokemon, common_rel)
+                trainer_data.generation(trainer.pokemon_amount, diff, random, trainer.shadow_loc)
             # Get ID of all chests
             logger.info("Modifying treasures")
-            chestrange = range (0,74)
-            for r in chestrange:
-                tmpcht = Treasure(r, common_rel)
-                tmpcht.modify_item(1)
-                tmpcht.modify_quantity(r+1)
             for chest in Chests:
+                if chest.boss_region > boss_region_int:
+                    continue
                 tmpcht = Treasure(chest.id, common_rel)
                 itm_name: str = self.retrieve_item_name(chest.location)
                 if itm_name is None: # The above chest is not in output_data

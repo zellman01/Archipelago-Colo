@@ -183,7 +183,7 @@ class PCContext(BaseContext):
         return not (byte1 == 0x80 and byte2 == 0x7F and ((byte3 == 0x25 and (byte4 == 0x5c or byte4 == 0xA8)) or (byte3 == 0x1F and byte4 == 0xB8) or (byte3 == 0x36 and byte4 == 0xE0)))
 
     def in_combat(self):
-        return read_byte(IN_BATTLE) == 0x11
+        return read_byte(IN_BATTLE) != 0x0
 
     def get_map_id(self) -> int:
         """
@@ -419,22 +419,44 @@ class PCContext(BaseContext):
                 success = await self.progression_items(pc_item)
 
             if pc_item["data"].item_type == PCItemType.ITEM:
-                success = await self.write_into_bag(ITEMS_BAG_START_OFFSET, 0x50, pc_item)
+                addr = ITEMS_BAG_START_OFFSET
+                is_ptr = True
+                if self.in_combat():
+                    addr = ITEMS_BAG_COMBAT_ADDRESS
+                    is_ptr = False
+                success = await self.write_into_bag(addr, 0x50, pc_item, is_ptr)
             
             if pc_item["data"].item_type == PCItemType.POKEBALL:
-                success = await self.write_into_bag(BALLS_BAG_START_OFFSET, 0x40, pc_item)
+                addr = BALLS_BAG_START_OFFSET
+                is_ptr = True
+                if self.in_combat():
+                    addr = BALLS_BAG_COMBAT_ADDRESS
+                    is_ptr = False
+                success = await self.write_into_bag(addr, 0x40, pc_item, is_ptr)
             
             if pc_item["data"].item_type == PCItemType.BERRY:
-                success = await self.write_into_bag(BERRIES_BAG_START_OFFSET, 0xA0, pc_item)
+                addr = BERRIES_BAG_START_OFFSET
+                is_ptr = True
+                if self.in_combat():
+                    addr = BERRIES_BAG_COMBAT_ADDRESS
+                    is_ptr = False
+                success = await self.write_into_bag(addr, 0xA0, pc_item, is_ptr)
             
             if pc_item["data"].item_type == PCItemType.TM:
-                success = await self.write_into_bag(TMS_BAG_START_OFFSET, 0x100, pc_item)
+                addr = TMS_BAG_START_OFFSET
+                is_ptr = True
+                if self.in_combat():
+                    addr = TMS_BAG_COMBAT_ADDRESS
+                    is_ptr = False
+                success = await self.write_into_bag(addr, 0x100, pc_item, is_ptr)
 
             elif pc_item["data"].item_type == PCItemType.KEYITEM:
                 bag_start = KEY_ITEMS_BAG_START_OFFSET
+                is_ptr = True
                 if self.in_combat():
-                    bag_start += 0x6563C
-                success = await self.write_item_into_list(pc_item, bag_start, 0xAC)
+                    bag_start = KEY_ITEMS_BAG_COMBAT_ADDRESS
+                    is_ptr = False
+                success = await self.write_item_into_list(pc_item, bag_start, 0xAC, is_ptr)
                 
                 if not success:                    
                     logger.error(f"Item {pc_item['name']} could not be added to Key Items because its full! Please inform the Pokemon Colosseum AP devs.")
@@ -483,11 +505,9 @@ class PCContext(BaseContext):
         self.ot_id = read_short(ptr_addr(PRIMARY_POINTER, PARTY_1_ID_OFFSET) + TRAINER_ID_OFFSET)
         self.ot_name = read_string(ptr_addr(PRIMARY_POINTER, PARTY_1_ID_OFFSET) + OT_NAME_OFFSET, 20)
 
-    async def write_into_bag(self, bag_offset, max_items, pc_item: ItemDesc) -> bool:
+    async def write_into_bag(self, bag_offset, max_items, pc_item: ItemDesc, is_ptr: bool) -> bool:
         # Add the item into the battle bag if in a fight
-        if self.in_combat():
-            bag_offset += 0x6563C
-        success = await self.write_item_into_list(pc_item, bag_offset, max_items)
+        success = await self.write_item_into_list(pc_item, bag_offset, max_items, is_ptr)
 
         if not success:
             logger.info(f"Item {pc_item['name']} could not be placed in list. No more space available. Placing in PC storage instead.")
@@ -498,7 +518,7 @@ class PCContext(BaseContext):
     async def write_into_pc_storage(self, pc_item: ItemDesc) -> bool:
         return await self.write_item_into_list(pc_item, 0x7974, 0x200) #TODO How Much space in the storage?
     
-    async def write_item_into_list(self, pc_item: ItemDesc, start_offset, max_list_space) -> bool:        
+    async def write_item_into_list(self, pc_item: ItemDesc, start_offset, max_list_space, is_ptr: bool) -> bool:
         use_addr = 0x0
         use_addr_amount = 0x0
         amount_to_increase = 0x0
@@ -507,10 +527,17 @@ class PCContext(BaseContext):
                 return False            
 
             ptr_offset = start_offset + amount_to_increase
-            pc_item_id = read_short(ptr_addr(PRIMARY_POINTER, ptr_offset))
+            if is_ptr:
+                pc_item_id = read_short(ptr_addr(PRIMARY_POINTER, ptr_offset))
+            else:
+                pc_item_id = read_short(ptr_offset)
             if pc_item_id == pc_item["data"].item_id or pc_item_id == 0:
-                use_addr = ptr_addr(PRIMARY_POINTER, ptr_offset)
-                use_addr_amount = ptr_addr(PRIMARY_POINTER, ptr_offset + 0x2)
+                if is_ptr:
+                    use_addr = ptr_addr(PRIMARY_POINTER, ptr_offset)
+                    use_addr_amount = ptr_addr(PRIMARY_POINTER, ptr_offset + 0x2)
+                else:
+                    use_addr = ptr_offset
+                    use_addr_amount = ptr_offset + 0x2
                 break
             amount_to_increase += 0x4
         cur_item_amount = read_short(use_addr_amount) + pc_item["data"].amount

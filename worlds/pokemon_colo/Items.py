@@ -356,7 +356,7 @@ prog_items: List[ItemDesc] = [
      'data': PCItemData(item_id=512, item_type=PCItemType.KEYITEM, amount=1)}
 ]
 
-colosseum_round_items: List[ItemDesc] = [
+colosseum_round_items_1: List[ItemDesc] = [
     {'name': Items.Progression.phenac_round_pass,
      'count': 3,
      'classification': ItemClassification.progression,
@@ -365,6 +365,9 @@ colosseum_round_items: List[ItemDesc] = [
      'count': 4,
      'classification': ItemClassification.progression,
      'data': None},
+]
+
+colosseum_round_items_2: List[ItemDesc] = [
     {'name': Items.Progression.under_round_pass,
      'count': 3,
      'classification': ItemClassification.progression,
@@ -374,6 +377,8 @@ colosseum_round_items: List[ItemDesc] = [
      'classification': ItemClassification.progression,
      'data': None}
 ]
+
+colosseum_round_items = colosseum_round_items_1 + colosseum_round_items_2
 
 useful_items: List[ItemDesc] = [ 
     {'name': Items.Useful.cologne_case,
@@ -1179,6 +1184,6 @@ def set_items_used(options: ColosseumOptions) -> List[ItemDesc]:
         used_items.extend(post_game_shadows)
 
     used_items.extend(useful_items)
-    if options.colosseum_sanity != ColosseumSanity.option_off:
-        used_items.extend(colosseum_round_items)
+    if options.colosseum_sanity == ColosseumSanity.option_restricted:
+        used_items.extend(colosseum_round_items_1)
     return used_items

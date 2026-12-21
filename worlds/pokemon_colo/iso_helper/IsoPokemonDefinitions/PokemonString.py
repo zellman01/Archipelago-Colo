@@ -81,10 +81,10 @@ class PokemonString:
     def get_final_string(self) -> bytes:
         final_string = b''
         if self.character_name:
-            final_string += b'\xff\xff\x00+\x00 \x00'
+            final_string += b'\xff\xff\x2B\x00\x20\x00'
         final_string += self.string.encode("utf-16be")
         if self.dialog_end:
-            final_string += b'\x00\xff\xff\x00\x02'
+            final_string += b'\xff\xff\x02'
         final_string += b'\x00\x00'
         return final_string
 

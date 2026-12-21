@@ -98,4 +98,4 @@ class TrainerPokemon:
             new_level = math.floor(tmp_level * level_mod)
             DataReadHelper.write_int_to_bytes(self.rel_entry.data, slot_offset + Offsets.Vars.level, new_level, 1)
         if is_shadow:
-            DataReadHelper.write_int_to_bytes(self.rel_entry.data, slot_offset + Offsets.Vars.heldItemId, 0, 2)
+            DataReadHelper.write_int_to_bytes(self.rel_entry.data, slot_offset + Offsets.Vars.heldItemId, 0, 4)

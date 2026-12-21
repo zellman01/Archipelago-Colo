@@ -179,6 +179,29 @@ class ColosseumRandomizer:
 
         self.gcm.changed_files["files/D4_out.fsys"] = D4_out_fsys.save()
 
+        # Phenac City Pregym
+        logger.info("Modifying Pregym")
+        M1_gym_1F = self.gcm.read_file_data("files/M1_gym_1F.fsys")
+        M1_gym_1F_fsys = FsysFile("M1_gym_1F.fsys", M1_gym_1F)
+        M1_gym_1F_scd = M1_gym_1F_fsys.get_entry_by_filename("M1_gym_1F", FileType.SCD)
+        M1_gym_1F_msg = M1_gym_1F_fsys.get_entry_by_filename("M1_gym_1F", FileType.MSG)
+        white_herb_item_id = self.get_item_id(Locations.Misc.complete_pre_gym)
+
+        if isinstance(M1_gym_1F_scd, SCD):
+            M1_gym_1F_scd.decode()
+            script = PokemonScript(M1_gym_1F_scd)
+            script.modify_script_item(0x22D8, white_herb_item_id)
+            M1_gym_1F_scd.encode()
+
+        if isinstance(M1_gym_1F_msg, StringTable):
+            M1_gym_1F_msg.decode()
+            str1 = PokemonString(M1_gym_1F_msg, 20128, 0)
+            str1.modify_string(" got a check")
+            str1.encode_to_iso()
+            M1_gym_1F_msg.encode()
+
+        self.gcm.changed_files["files/M1_gym_1F.fsys"] = M1_gym_1F_fsys.save()
+
         # Phenac City Outside
         logger.info("Modifying Phenac City Outside")
         M1_out = self.gcm.read_file_data("files/M1_out.fsys")
@@ -330,9 +353,10 @@ class ColosseumRandomizer:
 
     def get_item_id(self, name: str) -> int:
         item_id = AP_ITEM_ID
+        item_name = self.retrieve_item_name(name)
         if self.output_data["Slot"] == self.output_data["Locations"][name]["player"]:
             for itm in GameItems:
-                if name == itm.item_name:
+                if item_name == itm.item_name:
                     item_id = itm.item_id
                     break
         return item_id

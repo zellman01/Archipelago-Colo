@@ -134,7 +134,8 @@ class ExpModifier(NamedRange):
     visibility = Visibility.none
 
 class RegionUnlockSetting(Choice):
-    """Chooses how to unlock different cities/towns in the game. Either a progressive setting, or direct unlocks (like Agate Unlock)."""
+    """Chooses how to unlock different cities/towns in the game. Either a progressive setting, or direct unlocks (like Agate Unlock).
+    Warning: Direct may softlock the game in an unexpected way currently. Progressive may as well, but less likely."""
     display_name = "Region Unlock Setting"
     option_progressive = 0
     option_direct = 1

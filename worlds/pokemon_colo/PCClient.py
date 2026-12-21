@@ -323,7 +323,7 @@ class PCContext(BaseContext):
             return self.check_ram(loc_data, loc_data.ram_info, cur_map)
 
     def check_ram(self, loc_data: PCLocData, ram_info: PCRamData, cur_map) -> bool:
-        if ram_info.ram_addr is None or ram_info.ptr_offset is None or ram_info.bit_pos is None:
+        if ram_info is None:
             return False
 
         # Get intitial RAM data from address

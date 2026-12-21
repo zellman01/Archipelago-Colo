@@ -8,7 +8,7 @@ from CommonClient import logger
 
 from gclib.gcm import GCM
 
-from worlds.pokemon_colo import ColosseumSanity
+from worlds.pokemon_colo import ColosseumSanity, Goal
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonScript import PokemonScript
 from worlds.pokemon_colo.iso_helper.IsoPokemonDefinitions.PokemonString import PokemonString
 from .iso_helper.IsoPokemonDefinitions.PokemonItem import PokemonItem
@@ -286,6 +286,26 @@ class ColosseumRandomizer:
             M2_enter_1F_scd.encode()
 
         self.gcm.changed_files["files/M2_enter_1F.fsys"] = M2_enter_1F_fsys.save()
+
+        # Modifying Eagun's house in Agate
+        if self.output_data["Goal"] >= Goal.option_dakim:
+            logger.info("Modifying Eagun's House")
+            M3_houseC_1F = self.gcm.read_file_data("files/M3_houseC_1F.fsys")
+            M3_houseC_1F_fsys = FsysFile("M3_houseC_1F.fsys", M3_houseC_1F)
+            M3_houseC_1F_scd = M3_houseC_1F_fsys.get_entry_by_filename("M3_houseC_1F", FileType.SCD)
+            small_tablet_id = self.get_item_id(Locations.Misc.small_tablet)
+
+            if isinstance(M3_houseC_1F_scd, SCD):
+                M3_houseC_1F_scd.decode()
+                script = PokemonScript(M3_houseC_1F_scd)
+                # Revent Mt. Battle from being accessible
+                script.replace_instruction(0X2E06, 0x3, 0x820002)
+                # Replace the Small Tablet item
+                script.modify_script_item(0x296C, small_tablet_id)
+                M3_houseC_1F_scd.encode()
+
+            self.gcm.changed_files["files/M3_houseC_1F.fsys"] = M3_houseC_1F_fsys.save()
+
         # Outpost Stand (PoC for modifying what battle gets called)
         #S1_out = self.gcm.read_file_data("files/S1_out.fsys")
         #S1_out_fsys = FsysFile("S1_out.fsys", S1_out)

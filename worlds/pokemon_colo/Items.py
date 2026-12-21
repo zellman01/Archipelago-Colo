@@ -248,7 +248,7 @@ prog_items_region_0: List[ItemDesc] = [
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=100001, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.colosseum_unlock,
-     'count': 4,
+     'count': 0, # Handled by optioned_items, not create_items
      'classification': ItemClassification.progression,
      'data': None},
     {'name': Items.Progression.gear,

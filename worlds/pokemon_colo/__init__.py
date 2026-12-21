@@ -181,6 +181,8 @@ class ColosseumWorld(World):
         self.items_created += 1
         if self.options.shadow_pokemon_as_items == True or True: # Will always return true as option needs to currently be ignored, will be used once shadow pokemon can be items in Multiworld
            self.shadow_pokemon_event_item()
+        if self.options.colosseum_sanity != ColosseumSanity.option_off:
+            self.colosseum_items()
 
     def shadow_pokemon_event_item(self) -> None:
         total_created = 0
@@ -203,6 +205,17 @@ class ColosseumWorld(World):
             tmp_loc.place_locked_item(tmp_item)
             self.items_created += 1
             total_created += 1
+
+    def colosseum_items(self) -> None:
+        created_items: List[ColosseumItem] = []
+        required_colo_unlock_amount = 0
+        if self.options.goal <= Goal.option_dakim:
+            required_colo_unlock_amount = 2
+        for _ in range(required_colo_unlock_amount):
+            created_items.append(self.create_item(Items.Progression.colosseum_unlock))
+            self.items_created += 1
+        self.multiworld.itempool += created_items
+
 
     def event_items(self) -> None:
         # Set event items

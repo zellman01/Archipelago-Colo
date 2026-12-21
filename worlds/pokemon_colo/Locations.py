@@ -456,7 +456,6 @@ purify_location_region_4: Dict[str, PCLocData] = {
 relic_stone_locations: Dict[str, PCLocData] = purify_location_region_1 | purify_location_region_2 | purify_location_region_3 | purify_location_region_4
 
 mt_battle_locations: Dict[str, PCLocData] = {
-    Locations.Misc.f_disk: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE61, bit_pos=2), type=PCLocType.ITEM, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Trainers.turo: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0F6, bit_pos=5), type=PCLocType.TRAINER, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Trainers.drovic: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0ED, bit_pos=2), type=PCLocType.TRAINER, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Trainers.kimit: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0E9, bit_pos=3), type=PCLocType.TRAINER, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
@@ -470,14 +469,15 @@ mt_battle_locations: Dict[str, PCLocData] = {
     Locations.Misc.dakim_defeated: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C102, bit_pos=5), type=PCLocType.EVENT, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.ShadowPokemon.entei_capture: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C07A, bit_pos=0), type=PCLocType.SHADOW, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Chests.mt_battle_chest_1: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C0E4, bit_pos=4), type=PCLocType.CHEST, map_id=[MT_BATTLE_LOBBY_ID]),
+}
+
+mt_battle_after_dakim: Dict[str, PCLocData] = {
+    Locations.Trainers.aidel: PCLocData(ram_info=[aidel_ram, aidel1_ram], type=PCLocType.TRAINER, map_id=[MT_BATTLE_OUTSIDE_ID]),
+    Locations.Misc.f_disk: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BE61, bit_pos=2), type=PCLocType.ITEM, map_id=[MT_BATTLE_PLATFORMS_1_ID]),
     Locations.Misc.time_flute: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BED2, bit_pos=2), type=PCLocType.ITEM, map_id=[MT_BATTLE_LOBBY_ID])
 }
 
-mt_battle_1_locations: Dict[str, PCLocData] = {
-    Locations.Trainers.aidel: PCLocData(ram_info=[aidel_ram, aidel1_ram], type=PCLocType.TRAINER, map_id=[MT_BATTLE_OUTSIDE_ID])
-}
-
-all_mt_battle_locations = mt_battle_locations | mt_battle_1_locations
+all_mt_battle_locations = mt_battle_locations | mt_battle_after_dakim
 
 under_1_locations: Dict[str, PCLocData] = {
     Locations.Misc.powerup_part: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1C119, bit_pos=6), type=PCLocType.ITEM, map_id=[THE_UNDER_ID]),
@@ -805,7 +805,7 @@ def set_location_options(options: ColosseumOptions) -> Dict[str, Dict[str, PCLoc
         local_relic.update(purify_location_region_2)
         local_agate.update(agate_locations_3)
         local_regions[Regions.phenac_city_pregym] = local_pregym
-        local_mt_battle.update(mt_battle_1_locations)
+        local_mt_battle.update(mt_battle_after_dakim)
     if options.goal >= Goal.option_ein:
         local_relic.update(purify_location_region_3)
     if options.goal >= Goal.option_evice: # Extra assurance that a location will not be added that cannot be reached to error out

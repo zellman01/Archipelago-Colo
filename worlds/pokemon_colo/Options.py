@@ -115,7 +115,7 @@ class ColosseumSanity(Choice):
     default = 1
     visibility = Visibility.none
 
-class Randomizer(DefaultOnToggle):
+class Randomizer(DefaultOffToggle):
     """Chooses if to randomize Pokemon in the game"""
     display_name = "Randomize Pokemon"
     visibility = Visibility.none

@@ -310,6 +310,8 @@ class ColosseumRandomizer:
 
             self.gcm.changed_files["files/M3_houseC_1F.fsys"] = M3_houseC_1F_fsys.save()
 
+            # TODO: Modify Time Flute script item for Venus goal
+
         # Outpost Stand (PoC for modifying what battle gets called)
         #S1_out = self.gcm.read_file_data("files/S1_out.fsys")
         #S1_out_fsys = FsysFile("S1_out.fsys", S1_out)

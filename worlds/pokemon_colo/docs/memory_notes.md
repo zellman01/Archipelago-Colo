@@ -5,6 +5,10 @@ ID 9B0 is the in combat flag that is set for every combat (unsure completely wha
 
 The ID is stored in register r3 at the start of the SetTrue (0x80190528) and SetFalse (0x801903b0) functions in the code
 
+## +0x1BDBD
+
+- b2: Colosseum fight? (2487)
+
 ## +0x1BDC3
 Possibly the temp flag address for the game?
 
@@ -25,6 +29,16 @@ Possibly the temp flag address for the game?
 
 - b2: Justy fight starting (1053)
 
+## +0x1BDF6
+
+- b5: Hunter Doken defeated rematch (3565)
+- b6: Mirake B defeated (3586)
+
+## +0x1BE5C
+
+- b0: Agate Village Chest 2 (172)
+- b7: Ein File C Get (179)
+
 ## +0x1BE5D
 
 - b0: Pyrite Cave Chest 11 (164)
@@ -32,7 +46,9 @@ Possibly the temp flag address for the game?
 - b2: Pyrite Cave Chest 7 (166)
 - b3: Pyrite Cave Chest 6 (167)
 - b4: Pyrite Cave Chest 8 (168)
+- b5: Pyrite Cave Chest 10 (169)
 - b6: Ein file H Get (170)
+- b7: Agate Village Chest 1 (171)
 
 ## +0x1BE5E
 
@@ -44,6 +60,16 @@ Possibly the temp flag address for the game?
 - b5: Pyrite Cave Chest 2 (161)
 - b6: Pyrite Cave Chest 3 (162)
 - b7: Pyrite Cave Chest 4 (163)
+
+## +0x1BE61
+
+- b2: F-Disk get (198)
+
+## +0x1BE62
+
+- b5: Agate Village Chest 3 (193)
+- b6: Agate Village Chest 4 (194)
+- b7: Ein File P Get (195)
 
 ## +0x1BEC4
 
@@ -100,12 +126,35 @@ Possibly the temp flag address for the game?
 - b6: Left Phenac outside (M1_out map) with Rui (1005)
 - b7: ?
 
+## +0x1BECC
+
+- b0: Cipher Peon Doven runs off (1057)
+- b1: Cipher Peon Silton defeated (1058)
+- b2: Cipher Peon Silton runs off (1059)
+- b3: Cipher Peon Kass falls from the ceiling (1060)
+- b4: Cipher Peon Kass defeated (1061)
+- b5: Cipher Peon Kass runs off (1062)
+- b6: Eagun and Cipher Peon Skrub fight over (1063)
+- b7: Skrub cutscene done, about to start fight (1064)
+
+## +0x1BECD
+
+- b0: Fateen Cutscene Done (Changes Pyrite town description) (1048)
+- b1: Enter Pyrite jail cutscene done (1049)
+- b2: Talked to Willie for rematch (1050)
+- b3: Trainer Willie defeated rematch (1051)
+- b7: Agate Village intro cutscene (1056)
+
 ## +0x1BECE
 
 - b0: Miror B appears on TV with saving Silva (1040)
 - b1: Saving Silva cutscene ended (1041)
 - b2: Hunter Doken defeated (1042)
 - b3: Miror B Defeated (Pyrite Cave) (1043)
+- b4: Miror B leaves cutscene done (1044)
+- b5: Get Plusle back from Miror B (1045)
+- b6: Leave Pyrite Cave cutscene (1046)
+- b7: Give Duking the PDA number (1047)
 
 ## +0x1BECF
 
@@ -117,9 +166,33 @@ Possibly the temp flag address for the game?
 - b6: Miror B Peon Ferma defeated (1038)
 - b7: Reath and Ferma leave the area (1039)
 
+## +0x1BEC3
+
+- b0: Cipher Peon Skrub defeated by player (1065)
+
+## +0x1BED2
+
+- b0: Talk to Vander after Dakim fight (1073)
+- b1: 1st Vander cutscene over (1074)
+- b2: Get time flute (1075)
+
+## +0x1BED3
+
+- b1: Learn of Celebi's lore (1066)
+- b2: Obtain Small Tablet (1067)
+- b3: Wes gets first email (1068)
+- b4: TV Broadcast 4 (1069)
+- b5: Access Mt. Battle (1070)
+- b6: Visited Mt. Battle for the first time (1071)
+
+## +0X1BFFC
+
+- b0: Cipher Admin Dakim fight start?
+
 ## +0x1C084
 
 - b0: Gear spawn (3457)
+- b1: Pyrite Cave Chest 9 (2258)
 
 ## +0x1C085
 
@@ -132,8 +205,18 @@ Possibly the temp flag address for the game?
 
 ## +0x1C0E8
 
+- b0: Cipher Peon Kison defeated (2496)
 - b4: Rui talks about Pyrite Town having a secret (2503)
 - b5: Cutscene after being brought in the Pyrite Building ended (2504)
+
+## +0x1C0E9
+
+- b1: St. Performer Notrz defeated (2489)
+- b2: Rider Riden defeated (2490)
+- b3: Rider Kimit defeated (2491)
+- b4: Cipher Peon Berin defeated (2492)
+- b5: Hunter Weeg defeated (2493)
+- b6: Hunter Telia defeatd (2494)
 
 ## +0x1C0EA
 
@@ -156,6 +239,8 @@ Possibly the temp flag address for the game?
 ## +0x1C0ED
 
 - b0: Enabled Cail fight (2523)
+- b2: Hunter Drovic defeated (2525)
+- b4: Enable Agate Village (2527)
 
 ## +0x1C0EE
 
@@ -172,6 +257,7 @@ Possibly the temp flag address for the game?
 - b0: Entered the train for the first time (2565)
 - b1: TV Cutscene repeat of first broadcast (2566)
 - b2: TV Cutscene 2nd broadcast (2567)
+- b3: TV Cutscene 3rd broadcast (Miror B crimelord broadcast) (2568)
 - b5: Miror B Cutscene after Cail (2762)
 
 ## +0x1C0F1
@@ -192,8 +278,16 @@ Possibly the temp flag address for the game?
 
 ## +0x1C0F6
 
+- b0: Cipher Peon Doven defeated (2581)
+- b1: Eagun cutscene done after Relic Forest (2582)
 - b2: Duking in windmill cutscene done (2583)
+- b4: About to enter Mt. Battle (2585)
+- b5: Rider Turo defeated (2586)
 - b6 ? (related to Bluno) (2588)
+
+## +0x1C0F7
+
+- b7: Eagun runs to Relic Forest (2580)
 
 ## +0x1C0FC
 
@@ -210,6 +304,10 @@ Possibly the temp flag address for the game?
 - b5: Visited the Construction Site cutscene (2648)
 - b6: Access to Construction Site (2649)
 - b7: ???
+
+## +0x1C102
+
+- b5: Cipher Admin Dakim defeated (2678)
 
 ## +0x1C103
 
@@ -237,15 +335,49 @@ Possibly the temp flag address for the game?
 
 - b2: TV in station cutscene started (2766)
 - b3: Rui cutscene in Phenac ended (2767)
+- b7: Leave Pyrite Town after Miror B? (2771)
 
 ## +0x1C118
 
 - b0: TM 06 Get (2807)
 - b1: Entering station cutscene ended (2808)
+- b3: Go back to Eagun's house after Relic Forest (2810)
 
 ## +0x1C11E
 
 - b6: Team Snagem Wakin (Phenac) defeated (2832)
+
+## +0x1C11F
+
+- b2: Visited Agate Village (2814)
+
+## +0x1C121
+
+- b0: Dakim cutscene over in Mt. Battle (2872)
+- b1: Changed area map after defeating Miror B? (2874)
+- b2: ? (2875)
+
+## +0x1C122
+
+- b3: Cutscene after getting small tablet (2860)
+- b4: Phenac Colosseum R4 Win (2868)
+- b5: Phenac Colosseum R3 Win (2869)
+- b6: Phenac Colosseum R2 Win (2870)
+- b7: Phenac Colosseum R1 Win (2871)
+
+## +0x1C123
+
+- b0: Pyrite Jail Cutscene 2 (2853)
+
+## +0x1C124
+
+- b1: Rich Boy Flitz fight start (2924)
+- b2: Roller Boy Greb fight start (2925)
+- b3: Athlete Adel fight start (2926)
+- b4: Cooltrainer Rewn fight start (2927)
+- b5: Guy Lang fight start (2928)
+- b6: Athlete Bilal fight start (2929)
+- b7: Fun Old Lady Oris fight start (2930)
 
 ## +0x1C125
 
@@ -279,6 +411,21 @@ Possibly the temp flag address for the game?
 - b6: Hunter Geare fight started (2953)
 - b7: Bodybuilder Akmen fight started (2954)
 
+## +0x1C12A
+
+- b0: Teacher Glais fight start (2939)
+
+## +0x1C12B
+
+- b0: Cooltrainer Buna fight start (2931)
+- b1: Lady Rima fight start (2932)
+- b2: Fun Old Man Varl fight start (2933)
+- b3: Athlete Emia fight start (2934)
+- b4: Teacher Holen fight start (2935)
+- b5: Guy Harl fight start (2936)
+- b6: Lady Brin fight start (2937)
+- b7: Cooltrainer Tock fight start (2938)
+
 ## +0x1C12E
 
 - b0: Hunter Zalo fight start (2971)
@@ -299,3 +446,46 @@ Possibly the temp flag address for the game?
 - b5: Bandana Guy Noxy fight start (2968)
 - b6: Roller Boy Evat fight start (2969)
 - b7: Rider Derid fight start (2970)
+
+## 0x1C131
+
+- b0: Rider Riden fight start (3011)
+- b1: Hunter Telia fight start (3012)
+- b2: St. Performer Notrz fight start (3013)
+- b3: Hunter Weeg fight start (3014)
+- b4: Cipher Peon Kison fight start (3015)
+- b5: Cipher Peon Berin fight start (3016)
+
+## +0x1C132
+
+- b0: Cipher Peon Silton fight start (3003)
+- b1: Cipher Peon Kass fight start (3004)
+- b2: Cipher Peon Skrub fight start (both times) (3005)
+- b5: Rider Turo fight start (3008)
+- b6: Hunter Drovic fight start (3009)
+- b7: Rider Kimit fight start (3010)
+
+## +0x1C133
+
+- b4: Cipher Peon Kass starts talking to you (2725)
+- b6: Fun Old Man Skof fight start (3001)
+- b7: Cipher Peon Doven fight start (3002)
+
+## +0x1C170
+
+- b0: Read first email from Duking (3531)
+
+## +0x1C171
+
+- b4: Relic Forest cutscene done (3527)
+
+## +0x1C176
+
+- b2: Eagun and Cipher Peon Skrub cutscene done (3551)
+
+## +0x1C17E
+
+- b0: Mirakle B fight start (3585)
+- b1: ? (3587)
+- b3: Fun Old Man Skof defeated (3590)
+- b4: End of Skof talking? (3591)

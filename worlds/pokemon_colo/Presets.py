@@ -1,5 +1,5 @@
 option_presets = {
-    "Default Bayleef": {
+    "Default Bayleaf": {
         "goal": 1,
         #"realgam_tower_unlock": 0,
         #"purify_unlock_amount": 26,
@@ -7,7 +7,7 @@ option_presets = {
         #"shadow_pokemon_as_items": True,
         "phenac_starter_choice": 0,
         #"postgame_shadow_pokemon": False,
-        #"difficulty": 1,
+        "difficulty": 1,
         #"add_mt_battle": False,
         "mirakle_b": False,
         "rematches": False,
@@ -21,7 +21,7 @@ option_presets = {
         #"shadow_pokemon_as_items": True,
         "phenac_starter_choice": 1,
         #"postgame_shadow_pokemon": False,
-        #"difficulty": 1,
+        "difficulty": 1,
         #"add_mt_battle": False,
         "mirakle_b": False,
         "rematches": False,
@@ -35,7 +35,7 @@ option_presets = {
         #"shadow_pokemon_as_items": True,
         "phenac_starter_choice": 2,
         #"postgame_shadow_pokemon": False,
-        #"difficulty": 1,
+        "difficulty": 1,
         #"add_mt_battle": False,
         "mirakle_b": False,
         "rematches": False,

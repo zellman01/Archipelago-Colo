@@ -67,7 +67,7 @@ class ShadowPokemonAsItems(DefaultOnToggle):
 
 class PhenacStarterChoice(Choice):
     """Sets which one of the trainers will be considered in logic at Phenac at the start of the game. Will not add the others unless doing a goal that is not Evice
-    Warning: This will put capturing this starter and defeating the coresponding trainer in logic at Phenac City. Setting it to random is not recommended."""
+    Warning: This will put capturing this starter and defeating the coresponding trainer in logic at Phenac City."""
     display_name = "Phenac Johto Starter"
     option_bayleaf = 0
     option_quilava = 1
@@ -79,7 +79,8 @@ class PostgameShadowPokemon(Toggle):
     visibility = Visibility.none
 
 class Difficulty(Choice):
-    """Sets the primary difficulty (modifies enemy levels and stats) (NOT IMPLEMENTED)"""
+    """Sets the primary difficulty (modifies enemy levels and stats by a percentage) (Not fully implemented, only modifies Willie and Phenac Colosseum currently)
+    Easy reduces levels by 10%, normal is the base game, hard increases levels by 10%, extreme increases levels by 15%"""
     display_name = "Difficulty"
     option_easy = 0
     option_normal = 1
@@ -88,7 +89,6 @@ class Difficulty(Choice):
     alias_beginner = 0 # Same as easy
     alias_standard = 1 # Same as normal
     default = 1
-    visibility = Visibility.none
 
 class AddMtBattle(Toggle):
     """Adds Mt. Battle to list of locations. This will add 100 locations, and is done from the option in the main menu. (NOT IMPLEMENTED)"""

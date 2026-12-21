@@ -201,7 +201,7 @@ class Locations:
         phenac_r3_3 = "Phenac Colosseum R3 T3 - Athlete Emia Defeated"
         phenac_r3_4 = "Phenac Colosseum R3 T4 - Teacher Holen Defeated"
         phenac_r3_win = "Phenac Colosseum R3 - Win"
-        phenac_r4_1 = "Phenac Colosseum R4 T1 -  Gui Harl Defeated"
+        phenac_r4_1 = "Phenac Colosseum R4 T1 -  Guy Harl Defeated"
         phenac_r4_2 = "Phenac Colosseum R4 T2 -  Lady Brin Defeated"
         phenac_r4_3 = "Phenac Colosseum R4 T3 -  Cooltrainer Tock Defeated"
         phenac_r4_4 = "Phenac Colosseum R4 T4 -  Teacher Glais Defeated"

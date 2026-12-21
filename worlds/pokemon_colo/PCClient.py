@@ -432,8 +432,11 @@ class PCContext(BaseContext):
             case 100001: # Pyrite Unlock
                 await self.enable_story_bit(6, ptr_addr(PRIMARY_POINTER, 0x1C0FE))
                 was_successful = True
-            case 100002: #Agate Unlock
+            case 100002: # Agate Unlock
                 await self.enable_story_bit(4, ptr_addr(PRIMARY_POINTER, 0x1C0ED))
+                was_successful = True
+            case 100003: # Mt Battle Unlock
+                await self.enable_story_bit(5, ptr_addr(PRIMARY_POINTER, 0x1BED3))
                 was_successful = True
         return was_successful
 

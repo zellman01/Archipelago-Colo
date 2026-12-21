@@ -276,6 +276,7 @@ class ColosseumWorld(World):
             "Seed": self.multiworld.seed,
             "Slot": self.player,
             "Name": self.player_name,
+            "Goal": self.options.goal.value,
             "Difficulty": self.options.difficulty.value,
             "Randomizer": self.options.randomizer.value,
             "XPModifier": self.options.expmodifier.value,

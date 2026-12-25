@@ -126,13 +126,17 @@ BALLS_BAG_COMBAT_ADDRESS = 0x8046E688
 TMS_BAG_COMBAT_ADDRESS = 0x8046E6C8
 BERRIES_BAG_COMBAT_ADDRESS = 0x8046E7C8
 
-#General addresses
+# General addresses
 MAP_ID_ADDR = 0x80538DE0
 IN_BATTLE = 0x8040836F
 BATTLE_WIN_CHECK = 0x8046D767
 OPPONENT_ID = 0x80473CA1
 
-#Misc
+# Special addresses needed for the client, for making shadow pokemon items in the multiworld
+# SHADOW_POKEMON_DATA_LOC = 0x808A7AFC # Starts at ID 1 - Makuhita
+# TRAINER_POKEMON_DATA_LOC = 0x80803618 # Starts at ID 49 - Whismur
+
+# Misc
 PLAYER_MONEY_OFFSET = 0xAF4
 RUI_NAME_OFFSET = 0xB33 # Max 7 characters, 2 Byte per character. https://bulbapedia.bulbagarden.net/wiki/GameCube_character_encoding_(Generation_III)#Pok%C3%A9mon_Colosseum_and_XD
 

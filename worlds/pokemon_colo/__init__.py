@@ -35,7 +35,8 @@ class ColosseumWeb(WebWorld):
         OptionGroup("Location Settings", [
             AddMtBattle,
             MirakleB,
-            ColosseumSanity
+            ColosseumSanity,
+            RegionUnlockSetting
         ]),
         OptionGroup("Shadow Pokemon Settings", [
             RuiUnlock,

@@ -30,7 +30,8 @@ class Chests(enum.Enum):
     C60 = (Locations.Misc.tm46, 60)
 
 
-    def __init__(self, entry: str, c_id: int, boss_region: int = 0) -> None:
+    def __init__(self, entry: str, c_id: int, boss_region: int = 0, script_item = False) -> None:
         self.location = entry
         self.id = c_id
         self.boss_region = boss_region
+        self.is_chest = not script_item # To be able to prevent duplicate items for any item the game and client gives (prevents client)

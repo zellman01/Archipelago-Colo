@@ -135,7 +135,7 @@ class ColosseumRandomizer:
             # Get ID of all chests
             logger.info("Modifying treasures")
             for chest in Chests:
-                if chest.boss_region > boss_region_int:
+                if chest.boss_region > boss_region_int or not chest.is_chest:
                     continue
                 tmpcht = Treasure(chest.id, common_rel)
                 itm_name: str = self.retrieve_item_name(chest.location)
@@ -248,6 +248,7 @@ class ColosseumRandomizer:
             M1_out_msg.decode()
             msg1 = PokemonString(M1_out_msg, 20231, 0)
             msg1.modify_string(f"{kaid_item}")
+            msg1.enable_dialog_end()
             msg1.encode_to_iso()
             M1_out_msg.encode()
 

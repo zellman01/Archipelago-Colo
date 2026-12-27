@@ -227,7 +227,7 @@ class ColosseumRandomizer:
             script.modify_script_item(0x793B, kaid_item_id)
             starter_fight_id = 0x0
             defeat_flag = 0x0
-            if self.output_data["PhenacStarter"] == PhenacStarterChoice.option_bayleaf:
+            if self.output_data["PhenacStarter"] == PhenacStarterChoice.option_bayleef:
                 starter_fight_id = verde_info["fight_id"]
                 defeat_flag = verde_info["defeat_flag"]
             elif self.output_data["PhenacStarter"] == PhenacStarterChoice.option_quilava:

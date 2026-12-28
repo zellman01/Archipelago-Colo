@@ -514,12 +514,12 @@ class PCContext(BaseContext):
 
         if not success:
             logger.info(f"Item {pc_item['name']} could not be placed in list. No more space available. Placing in PC storage instead.")
-            success = await self.write_into_pc_storage(pc_item)
+            success = await self.write_into_pc_storage(pc_item, is_ptr)
 
         return success    
 
-    async def write_into_pc_storage(self, pc_item: ItemDesc) -> bool:
-        return await self.write_item_into_list(pc_item, 0x7974, 0x200) #TODO How Much space in the storage?
+    async def write_into_pc_storage(self, pc_item: ItemDesc, is_ptr: bool) -> bool:
+        return await self.write_item_into_list(pc_item, 0x7974, 0x200, is_ptr) #TODO How Much space in the storage?
     
     async def write_item_into_list(self, pc_item: ItemDesc, start_offset, max_list_space, is_ptr: bool) -> bool:
         use_addr = 0x0

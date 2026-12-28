@@ -7,7 +7,7 @@ class PokemonList(enum.Enum):
     QUILAVA = (Items.Progression.quilava, True, 0x3, Locations.ShadowPokemon.quilava_capture)
     CROCONAW = (Items.Progression.croconaw, True, 0x4, Locations.ShadowPokemon.croconaw_capture)
     NOCTOWL = (Items.Progression.noctowl, True, 0x5, Locations.ShadowPokemon.noctowl_capture)
-    FLAFFY = (Items.Progression.flaffy, True, 0x6, Locations.ShadowPokemon.flaffy_capture)
+    FLAFFY = (Items.Progression.flaaffy, True, 0x6, Locations.ShadowPokemon.flaaffy_capture)
     SKIPLOOM = (Items.Progression.skiploom, True, 0x7, Locations.ShadowPokemon.skiploom_capture)
     QUAGSIRE = (Items.Progression.quagsire, True, 0x8, Locations.ShadowPokemon.quagsire_capture)
     MISDREAVUS = (Items.Progression.misdreavus, True, 0x9, Locations.ShadowPokemon.misdreavus_capture)

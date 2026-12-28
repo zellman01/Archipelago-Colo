@@ -34,7 +34,7 @@ class ColosseumRules:
             Locations.ShadowPokemon.croconaw_capture: self.can_capture,
             Locations.ShadowPokemon.slugma_capture: self.can_capture,
             Locations.ShadowPokemon.noctowl_capture: self.can_capture,
-            Locations.ShadowPokemon.flaffy_capture: self.can_capture,
+            Locations.ShadowPokemon.flaaffy_capture: self.can_capture,
             Locations.ShadowPokemon.skiploom_capture: self.can_capture,
             Locations.ShadowPokemon.quagsire_capture: self.can_capture,
             Locations.ShadowPokemon.misdreavus_capture: self.can_capture,
@@ -82,7 +82,7 @@ class ColosseumRules:
             Locations.ShadowPokemon.croconaw_purify: self.purify_croconaw,
             Locations.ShadowPokemon.slugma_purify: self.purify_slugma,
             Locations.ShadowPokemon.noctowl_purify: self.purify_noctowl,
-            Locations.ShadowPokemon.flaffy_purify: self.purify_flaffy,
+            Locations.ShadowPokemon.flaaffy_purify: self.purify_flaaffy,
             Locations.ShadowPokemon.skiploom_purify: self.purify_skiploom,
             Locations.ShadowPokemon.quagsire_purify: self.purify_quagsire,
             Locations.ShadowPokemon.misdreavus_purify: self.purify_misdreavus,
@@ -187,8 +187,8 @@ class ColosseumRules:
     def purify_noctowl(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.noctowl, self.player)
 
-    def purify_flaffy(self, state: CollectionState) -> bool:
-        return state.has(Items.Progression.flaffy, self.player)
+    def purify_flaaffy(self, state: CollectionState) -> bool:
+        return state.has(Items.Progression.flaaffy, self.player)
 
     def purify_skiploom(self, state: CollectionState) -> bool:
         return state.has(Items.Progression.skiploom, self.player)

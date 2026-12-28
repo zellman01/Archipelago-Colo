@@ -81,7 +81,7 @@ class ColosseumWorld(World):
             Items.Progression.croconaw,
             Items.Progression.misdreavus,
             Items.Progression.noctowl,
-            Items.Progression.flaffy,
+            Items.Progression.flaaffy,
             Items.Progression.skiploom,
             Items.Progression.quagsire,
             Items.Progression.furret,

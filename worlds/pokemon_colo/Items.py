@@ -68,7 +68,7 @@ shadow_pokemon: List[ItemDesc] = [ # Treated for now as event items until progra
      'count': 0,
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=164, item_type=PCItemType.POKEMON, amount=1, shadow_id=7, level=30, move_id=[211, 95, 115, 19], move_pp=[25, 20, 20, 15])},
-    {'name': Items.Progression.flaffy,
+    {'name': Items.Progression.flaaffy,
      'count': 0,
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=180, item_type=PCItemType.POKEMON, amount=1, shadow_id=8, level=30, move_id=[85, 86, 178, 84], move_pp=[15, 20, 40, 30])},

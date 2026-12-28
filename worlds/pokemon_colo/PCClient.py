@@ -411,9 +411,12 @@ class PCContext(BaseContext):
 
             # Check if the item is in a chest location. If it is, skip adding it to the bag (except for shadow pokemon)
             if pc_item not in shadow_pokemon:
+                skip_item = False
                 for cht in Chests:
                     if pc_item_loc == cht.location and pc_item["data"].item_type != PCItemType.APPROG:
-                        continue
+                        skip_item = True
+                        break
+                if skip_item: continue
 
             if pc_item["data"].item_type == PCItemType.APPROG:
                 success = await self.progression_items(pc_item)

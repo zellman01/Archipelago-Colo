@@ -380,11 +380,7 @@ colosseum_round_items_2: List[ItemDesc] = [
 
 colosseum_round_items = colosseum_round_items_1 + colosseum_round_items_2
 
-useful_items: List[ItemDesc] = [ 
-    {'name': Items.Useful.cologne_case,
-     'count': 1,
-     'classification': ItemClassification.useful,
-     'data': PCItemData(item_id=542, item_type=PCItemType.KEYITEM, amount=1)},
+useful_items_region_1: List[ItemDesc] = [
     {'name': Items.Useful.l_disk,
      'count': 1,
      'classification': ItemClassification.useful,
@@ -393,6 +389,13 @@ useful_items: List[ItemDesc] = [
      'count': 1,
      'classification': ItemClassification.useful,
      'data': PCItemData(item_id=506, item_type=PCItemType.KEYITEM, amount=1)},
+]
+
+useful_items: List[ItemDesc] = [ 
+    {'name': Items.Useful.cologne_case,
+     'count': 1,
+     'classification': ItemClassification.useful,
+     'data': PCItemData(item_id=542, item_type=PCItemType.KEYITEM, amount=1)},
     {'name': Items.Useful.steel_teeth,
      'count': 1,
      'classification': ItemClassification.useful,
@@ -694,6 +697,8 @@ useful_items: List[ItemDesc] = [
      'classification': ItemClassification.useful,
      'data': PCItemData(item_id=338, item_type=PCItemType.TM, amount=1)},
 ]
+
+all_useful_items = useful_items + useful_items_region_1
 
 filler: List[ItemDesc] = [
     {'name': Items.Filler.pokeball,
@@ -1168,7 +1173,7 @@ event_items: List[ItemDesc] = [
      'classification': ItemClassification.progression}
 ]
 
-all_items = prog_items_region_0 + prog_items_region_1 + prog_items + shadow_pokemon + useful_items + filler + colosseum_round_items + post_game_shadows + event_items
+all_items = prog_items_region_0 + prog_items_region_1 + prog_items + shadow_pokemon + all_useful_items + filler + colosseum_round_items + post_game_shadows + event_items
 
 def set_items_used(options: ColosseumOptions) -> List[ItemDesc]:
     # Set items to be used in the multiworld here to used_items

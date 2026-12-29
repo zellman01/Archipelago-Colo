@@ -1,8 +1,6 @@
 {
 	"game": "Pokemon Colosseum",
-	"world_version": "0.0.1",
+	"world_version": "0.1.0",
 	"minimum_ap_version": "0.6.5",
-	"authors": ["zellman01", "Emily"],
-	"compatible_version": 1,
-	"version": 1
+	"authors": ["zellman01", "Emily"]
 }

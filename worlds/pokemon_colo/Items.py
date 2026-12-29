@@ -271,10 +271,6 @@ prog_items_region_1: List[ItemDesc] = [
      'count': 0, # Handled by unlock_items
      'classification': ItemClassification.progression,
      'data': PCItemData(item_id=100003, item_type=PCItemType.APPROG)},
-    {'name': Items.Progression.f_disk,
-     'count': 1,
-     'classification': ItemClassification.progression,
-     'data': PCItemData(item_id=503, item_type=PCItemType.KEYITEM, amount=1)},
     {'name': Items.Progression.small_tablet,
      'count': 1,
      'classification': ItemClassification.progression,
@@ -286,6 +282,10 @@ prog_items: List[ItemDesc] = [
     # 'count': 1,
     # 'classification': ItemClassification.progression,
     # 'data': None},
+    {'name': Items.Progression.f_disk,
+     'count': 1,
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=503, item_type=PCItemType.KEYITEM, amount=1)},
     {'name': Items.Progression.lab_unlock,
      'count': 1,
      'classification': ItemClassification.progression,
@@ -1158,7 +1158,8 @@ filler: List[ItemDesc] = [
 event_items: List[ItemDesc] = [
     {'name': Events.goal,
      'count': 0, # In case it somehow get into used_items it will not be added
-     'classification': ItemClassification.progression},     
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=999999, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.dakim_defeated,
      'count': 0,
      'classification': ItemClassification.progression},     

@@ -1,7 +1,7 @@
 class Locations:
     class Trainers:
-        willie = "Outside-City Stand - Trainer Willie Defeated"
-        willie_rematch = "Outside-City Stand - Trainer Willie Rematched after defeating Mirror B."
+        willie = "Outskirt Stand - Trainer Willie Defeated"
+        willie_rematch = "Outskirt Stand - Trainer Willie Rematched after defeating Mirror B."
         folly = "Phenac City - Shady Guy Folly Defeated"
         wakin = "Phenac City - Team Snagem Grunt Wakin Defeated"
         folly_1 = "Phenac City - Miror B. Peon Folly Defeated"
@@ -256,7 +256,7 @@ class Locations:
         blu_badge = "Realgam Tower Pregate - Blue ID Badge Get"
         ylw_badge = "Realgam Tower Pregate - Yellow ID Badge Get"
         master_ball = "Agate Village - Master Ball Get"
-        bartender_gives_5_pokeballs = "Outskrits - Bartender gives 5 Pokeball before restocking inventory"
+        bartender_gives_5_pokeballs = "Outskirt Stand - Bartender gives 5 Pokeball before restocking inventory"
 
     class ShadowPokemon:
         makuhita_capture = "Phenac City - Makuhita Captured"
@@ -368,9 +368,9 @@ class Regions:
     phenac_colosseum_r2 = "Phenac Colosseum Round 2"
     phenac_colosseum_r3 = "Phenac Colosseum Round 3"
     phenac_colosseum_r4 = "Phenac Colosseum Round 4"
-    outside_city = "Outside-City Stand"
+    outskirt_stand = "Outskirt Stand"
     rematch = "Rematches"
-    rematches_mirorb = "Outside-City Stand Rematches"
+    rematches_mirorb = "Outskirt Stand Rematches"
     rematches_dakim = "After Defeating Dakim"
     rematches_dakim_pyrite = "Pyrite Town After Defeating Dakim"
     rematches_dakim_pyrite_building_and_cave = "Pyrite Building and Cave After Defeating Dakim"

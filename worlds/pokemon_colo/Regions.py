@@ -4,14 +4,14 @@ from .Options import ColosseumOptions, Goal, Rematches
 from .Strings import Regions
 
 colo_regions_all: Dict[str, List[str]] = {
-    Regions.menu: [Regions.rematch, Regions.phenac, Regions.outside_city, Regions.pyrite, Regions.construction, Regions.agate, Regions.mt_battle, Regions.lab, Regions.realgam, Regions.snagem],
+    Regions.menu: [Regions.rematch, Regions.phenac, Regions.outskirt_stand, Regions.pyrite, Regions.construction, Regions.agate, Regions.mt_battle, Regions.lab, Regions.realgam, Regions.snagem],
     Regions.phenac: [Regions.phenac_city_pregym, Regions.phenac_colosseum],
     Regions.phenac_city_pregym: [],
     Regions.phenac_colosseum: [Regions.phenac_colosseum_r2],
     Regions.phenac_colosseum_r2: [Regions.phenac_colosseum_r3],
     Regions.phenac_colosseum_r3: [Regions.phenac_colosseum_r4],
     Regions.phenac_colosseum_r4: [],
-    Regions.outside_city: [],
+    Regions.outskirt_stand: [],
     Regions.pyrite: [Regions.pyrite_building, Regions.pyrite_colosseum, Regions.pyrite_2, Regions.pyrite_jail_cell],
     Regions.pyrite_building: [Regions.pyrite_cave, Regions.the_under],
     Regions.pyrite_cave: [],
@@ -53,14 +53,14 @@ colo_regions_all: Dict[str, List[str]] = {
 }
 
 colo_regions_start: Dict[str, List[str]] = {
-    Regions.menu: [Regions.phenac, Regions.outside_city, Regions.pyrite, Regions.construction],
+    Regions.menu: [Regions.phenac, Regions.outskirt_stand, Regions.pyrite, Regions.construction],
     Regions.phenac: [Regions.phenac_city_pregym, Regions.phenac_colosseum],
     Regions.phenac_city_pregym: [],
     Regions.phenac_colosseum: [Regions.phenac_colosseum_r2],
     Regions.phenac_colosseum_r2: [Regions.phenac_colosseum_r3],
     Regions.phenac_colosseum_r3: [Regions.phenac_colosseum_r4],
     Regions.phenac_colosseum_r4: [],
-    Regions.outside_city: [],
+    Regions.outskirt_stand: [],
     Regions.pyrite: [Regions.pyrite_building, Regions.pyrite_colosseum, Regions.pyrite_jail_cell],
     Regions.pyrite_building: [Regions.pyrite_cave],
     Regions.pyrite_cave: [],

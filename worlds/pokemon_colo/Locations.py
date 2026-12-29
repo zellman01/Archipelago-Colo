@@ -88,7 +88,7 @@ start_locations: Dict[str, PCLocData] = {
     Locations.Misc.espeon_umbreon: PCLocData(ram_info=PCRamData(ram_addr=MAP_ID_ADDR), type=PCLocType.START, map_id=[OUTSKIRT_STAND_ID])
 }
 
-outside_city_locations: Dict[str, PCLocData] = {
+outskirt_stand_locations: Dict[str, PCLocData] = {
     Locations.Trainers.willie: PCLocData(ram_info=[willie_ram, willie1_ram], type=PCLocType.TRAINER, map_id=[OUTSKIRT_STAND_ID]),
     Locations.Misc.bartender_gives_5_pokeballs: PCLocData(ram_info=PCRamData(ram_addr=PRIMARY_POINTER, ptr=True, ptr_offset=0x1BECB, bit_pos=1), type=PCLocType.ITEM, map_id=[OUTSKIRT_STAND_ID])
 }
@@ -643,7 +643,7 @@ all_pyrite = pyrite_locations | pyrite_locations_1 | pyrite_colosseum_locations 
 all_agate = all_agate_locations | relic_stone_locations
 all_postgame = postgame_purify
 
-all_locations = start_locations | starter_pokemon | outside_city_locations | all_phenac | all_pyrite | all_agate | all_postgame | construction_locations | all_mt_battle_locations | pyrite_cave_extra | pyrite_2_locations | pyrite_jail_cell_locations | under_locations | lab_locations | realgam_tower_locations
+all_locations = start_locations | starter_pokemon | outskirt_stand_locations | all_phenac | all_pyrite | all_agate | all_postgame | construction_locations | all_mt_battle_locations | pyrite_cave_extra | pyrite_2_locations | pyrite_jail_cell_locations | under_locations | lab_locations | realgam_tower_locations
 
 regions_to_locations: Dict[str, Dict[str, PCLocData]] = {
     Regions.menu: [],
@@ -654,7 +654,7 @@ regions_to_locations: Dict[str, Dict[str, PCLocData]] = {
     Regions.phenac_colosseum_r2: [],
     Regions.phenac_colosseum_r3: [],
     Regions.phenac_colosseum_r4: [],
-    Regions.outside_city: [],
+    Regions.outskirt_stand: [],
     Regions.rematches_dakim: [],
     Regions.rematches_dakim_pyrite: [],
     Regions.rematches_dakim_pyrite_building_and_cave: [],
@@ -723,7 +723,7 @@ starter_trainer_locations_1_list = [
 def goal_locations(options: ColosseumOptions) -> Dict[str, Dict[str, PCLocData]]:
     local_regions = regions_to_locations.copy()
     local_regions[Regions.menu] = start_locations
-    local_regions[Regions.outside_city] = outside_city_locations
+    local_regions[Regions.outskirt_stand] = outskirt_stand_locations
     local_regions[Regions.phenac] = phenac_locations
     local_regions[Regions.phenac_city_pregym] = pregym_locations
     local_regions[Regions.pyrite] = pyrite_locations

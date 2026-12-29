@@ -22,6 +22,7 @@ class PCItemType(Enum):
     BERRY = 4 
     TM = 5
     APPROG = 6
+    EVENT = 7
 
 class Nature:
     stats = ["Atk", "Def", "Sp. Atk", "Sp. Def", "Spd"]

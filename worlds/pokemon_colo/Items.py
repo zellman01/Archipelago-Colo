@@ -1162,16 +1162,20 @@ event_items: List[ItemDesc] = [
      'data': PCItemData(item_id=999999, item_type=PCItemType.APPROG)},
     {'name': Items.Progression.dakim_defeated,
      'count': 0,
-     'classification': ItemClassification.progression},     
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=0, item_type=PCItemType.EVENT)},
     {'name': Items.Progression.mirorb_defeated,
      'count': 0,
-     'classification': ItemClassification.progression},     
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=0, item_type=PCItemType.EVENT)},
     {'name': Items.Progression.dukings_mail_read,
      'count': 0,
-     'classification': ItemClassification.progression},   
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=0, item_type=PCItemType.EVENT)},
     {'name': Items.Progression.dukings_second_mail_received,
      'count': 0,
-     'classification': ItemClassification.progression}
+     'classification': ItemClassification.progression,
+     'data': PCItemData(item_id=0, item_type=PCItemType.EVENT)}
 ]
 
 all_items = prog_items_region_0 + prog_items_region_1 + prog_items + shadow_pokemon + all_useful_items + filler + colosseum_round_items + post_game_shadows + event_items

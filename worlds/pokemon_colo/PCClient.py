@@ -486,6 +486,9 @@ class PCContext(BaseContext):
             case 100003: # Mt Battle Unlock
                 await self.handle_region_unlock(mt_battle=True)
                 was_successful = True
+            case 999999: # Goal item
+                self.game_clear = True
+                was_successful = True
         return was_successful
 
     async def enable_story_bit(self, bit_num: int, addr: int) -> None:

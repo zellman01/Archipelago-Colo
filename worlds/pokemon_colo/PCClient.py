@@ -514,7 +514,7 @@ class PCContext(BaseContext):
 
         if not success:
             logger.info(f"Item {pc_item['name']} could not be placed in list. No more space available. Placing in PC storage instead.")
-            success = await self.write_into_pc_storage(pc_item, is_ptr)
+            success = await self.write_into_pc_storage(pc_item, True)
 
         return success    
 

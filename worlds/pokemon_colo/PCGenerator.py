@@ -292,7 +292,7 @@ class ColosseumRandomizer:
             M2_out_scd.decode()
             script = PokemonScript(M2_out_scd)
             # Remove getting Agate Village from the game
-            script.replace_instruction(0x8984, 0x3, 0x820002)
+            script.replace_instruction(0x8978, 0x8, 0x0200000051)
             M2_out_scd.encode()
 
         self.gcm.changed_files["files/M2_out.fsys"] = M2_out_fsys.save()

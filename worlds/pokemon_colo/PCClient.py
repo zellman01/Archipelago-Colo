@@ -7,6 +7,7 @@ from CommonClient import get_base_parser, gui_enabled, server_loop
 
 import dolphin_memory_engine as dme
 
+from NetUtils import ClientStatus
 from .client.context.base_context import BaseContext, BaseCommandProcessor, logger
 from .Items import *
 from .Locations import *
@@ -84,7 +85,6 @@ class PCContext(BaseContext):
         self.dolphin_status = CONNECTION_INITIAL
 
         # Handle recieved items
-        self.game_clear = False
         self.last_not_ingame = time.time()
         self.arg_seed = ""
         self.idx_check = 0
@@ -487,7 +487,11 @@ class PCContext(BaseContext):
                 await self.handle_region_unlock(mt_battle=True)
                 was_successful = True
             case 999999: # Goal item
-                self.game_clear = True
+                self.finished_game = True
+                await self.send_msgs([{
+                    "cmd": "StatusUpdate",
+                    "status": ClientStatus.CLIENT_GOAL,
+                }])
                 was_successful = True
         return was_successful
 
